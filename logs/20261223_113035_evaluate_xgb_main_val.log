@@ -1,0 +1,10 @@
+2026-12-23 11:30:35,131 | INFO | Log file: C:\prediction-hotel-cancelled\logs\20261223_113035_evaluate_xgb_main_val.log
+2026-12-23 11:30:36,001 | INFO | Seed 42 | {'pr_auc': 0.7977, 'roc_auc': 0.8545, 'accuracy': 0.7708, 'precision': 0.6577, 'recall': 0.7766, 'f1': 0.7122, 'brier': 0.1486, 'threshold': 0.2581}
+2026-12-23 11:30:36,008 | INFO | pr_auc     mean=0.7977 std=0.0000
+2026-12-23 11:30:36,008 | INFO | roc_auc    mean=0.8545 std=0.0000
+2026-12-23 11:30:36,009 | INFO | accuracy   mean=0.7708 std=0.0000
+2026-12-23 11:30:36,010 | INFO | precision  mean=0.6577 std=0.0000
+2026-12-23 11:30:36,011 | INFO | recall     mean=0.7766 std=0.0000
+2026-12-23 11:30:36,012 | INFO | f1         mean=0.7122 std=0.0000
+2026-12-23 11:30:36,012 | INFO | brier      mean=0.1486 std=0.0000
+2026-12-23 11:30:36,370 | INFO | Selesai. Ringkasan ditambahkan ke C:\prediction-hotel-cancelled\reports\metrics.csv

@@ -1,0 +1,8 @@
+2026-12-23 13:53:03,359 | INFO | Log file: C:\prediction-hotel-cancelled\logs\20261223_135303_train_fnn_plus_deposit.log
+2026-12-23 13:53:10,145 | INFO | Argumen: {'model': 'fnn', 'features': 'plus_deposit', 'trials': 10, 'seeds': 3, 'class_weight': False, 'quick': False}
+2026-12-23 13:53:10,152 | INFO | Versi: {'python': '3.13.7', 'numpy': '2.5.5', 'pandas': '3.1.2', 'scikit-learn': '1.10.0', 'xgboost': '3.5.0', 'torch': '2.16.0', 'pytorch-tabnet': '4.1.0', 'shap': '0.54.1'}
+2026-12-23 13:53:10,457 | INFO | Train (78589, 36) | Val (18442, 36)
+2026-12-23 13:53:10,459 | INFO | Fitur numerik (15): ['lead_time', 'arrival_date_week_number', 'arrival_date_day_of_month', 'stays_in_weekend_nights', 'stays_in_week_nights', 'adults', 'children', 'babies', 'is_repeated_guest', 'previous_cancellations', 'previous_bookings_not_canceled', 'total_of_special_requests', 'total_nights', 'total_guests', 'has_company']
+2026-12-23 13:53:10,460 | INFO | Fitur kategori (10): ['hotel', 'arrival_date_month', 'meal', 'market_segment', 'distribution_channel', 'reserved_room_type', 'customer_type', 'agent', 'company', 'deposit_type']
+2026-12-23 13:53:10,461 | INFO | Tingkat pembatalan train=0.3622 val=0.3653
+2026-12-23 13:53:10,650 | INFO | Dimensi kategori (termasuk 'Other'): {'hotel': 3, 'arrival_date_month': 13, 'meal': 6, 'market_segment': 8, 'distribution_channel': 5, 'reserved_room_type': 9, 'customer_type': 5, 'agent': 72, 'company': 10, 'deposit_type': 4}

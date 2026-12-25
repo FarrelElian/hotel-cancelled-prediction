@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="layout">
+  <form id="form" class="form" novalidate>
+    <p class="lede">Masukkan data reservasi yang tercatat paling lambat sehari sebelum kedatangan. Model memperkirakan peluang tamu membatalkan.</p>
+    <div class="samples">
+      <button type="button" class="ghost" data-sample="early">Isi contoh: pesan jauh hari</button>
+      <button type="button" class="ghost" data-sample="late">Isi contoh: pesan mendadak</button>
+    </div>
+
+    <fieldset>
+      <legend>Menginap</legend>
+      <label>Tipe hotel <select name="hotel"></select></label>
+      <label>Tanggal kedatangan <input type="date" name="arrival_date" required></label>
+      <label>Jarak pemesanan ke kedatangan (hari) <input type="number" name="lead_time" min="0" max="800" value="30"></label>
+      <label>Malam akhir pekan <input type="number" name="stays_in_weekend_nights" min="0" max="30" value="1"></label>
+      <label>Malam hari kerja <input type="number" name="stays_in_week_nights" min="0" max="50" value="2"></label>
+      <label>Tipe kamar dipesan <select name="reserved_room_type"></select></label>
+      <label>Paket makan <select name="meal"></select></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tamu</legend>
+      <label>Dewasa <input type="number" name="adults" min="0" max="10" value="2"></label>
+      <label>Anak <input type="number" name="children" min="0" max="10" value="0"></label>
+      <label>Bayi <input type="number" name="babies" min="0" max="5" value="0"></label>
+      <label>Tipe pelanggan <select name="customer_type"></select></label>
+      <label>Permintaan khusus <input type="number" name="total_of_special_requests" min="0" max="5" value="0"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Asal pemesanan</legend>
+      <label>Segmen pasar <select name="market_segment"></select></label>
+      <label>Kanal distribusi <select name="distribution_channel"></select></label>
+      <label>Agen <select name="agent"></select></label>
+      <label>Perusahaan <select name="company"></select></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Riwayat tamu</legend>
+      <label class="check"><input type="checkbox" name="is_repeated_guest"> Tamu berulang</label>
+      <label>Pembatalan sebelumnya <input type="number" name="previous_cancellations" min="0" max="30" value="0"></label>
+      <label>Booking sebelumnya yang tidak batal <input type="number" name="previous_bookings_not_canceled" min="0" max="80" value="0"></label>
+    </fieldset>
+
+    <button type="submit" class="primary" id="submit">Hitung risiko</button>
+  </form>
+
+  <aside class="result" aria-live="polite">
+    <div class="model-row">
+      <label>Model <select id="model"></select></label>
+    </div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <div id="empty" class="empty">
+      <p>Isi formulir, lalu pilih <strong>Hitung risiko</strong>. Hasilnya muncul di sini.</p>
+    </div>
+    <div id="output" hidden>
+      <p class="level" id="level"></p>
+      <p class="prob"><span id="prob">0</span><small>%</small></p>
+      <div class="ruler" aria-hidden="true">
+        <div class="fill" id="fill"></div>
+        <div class="tick" id="tick"></div>
+      </div>
+      <p class="ruler-note" id="ruler-note"></p>
+
+      <h2>Faktor yang memengaruhi hasil</h2>
+      <p class="muted" id="drivers-status">Menghitung penjelasan…</p>
+      <ul class="drivers" id="drivers"></ul>
+      <p class="muted small">Penjelasan ini menggambarkan cara model menghitung, bukan penyebab tamu membatalkan.</p>
+    </div>
+  </aside>
+</main>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

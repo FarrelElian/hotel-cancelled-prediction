@@ -1,0 +1,11 @@
+2026-12-23 11:32:54,310 | INFO | Log file: C:\prediction-hotel-cancelled\logs\20261223_113254_evaluate_xgb_main_test.log
+2026-12-23 11:32:54,310 | WARNING | Split UJI: jalankan sekali, setelah model dan threshold dipilih dari validasi.
+2026-12-23 11:32:54,737 | INFO | Seed 42 | {'pr_auc': 0.7698, 'roc_auc': 0.8101, 'accuracy': 0.7235, 'precision': 0.6432, 'recall': 0.7152, 'f1': 0.6773, 'brier': 0.1773, 'threshold': 0.2581}
+2026-12-23 11:32:54,739 | INFO | pr_auc     mean=0.7698 std=0.0000
+2026-12-23 11:32:54,740 | INFO | roc_auc    mean=0.8101 std=0.0000
+2026-12-23 11:32:54,741 | INFO | accuracy   mean=0.7235 std=0.0000
+2026-12-23 11:32:54,741 | INFO | precision  mean=0.6432 std=0.0000
+2026-12-23 11:32:54,742 | INFO | recall     mean=0.7152 std=0.0000
+2026-12-23 11:32:54,743 | INFO | f1         mean=0.6773 std=0.0000
+2026-12-23 11:32:54,743 | INFO | brier      mean=0.1773 std=0.0000
+2026-12-23 11:32:55,056 | INFO | Selesai. Ringkasan ditambahkan ke C:\prediction-hotel-cancelled\reports\metrics.csv

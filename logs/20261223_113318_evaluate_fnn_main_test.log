@@ -1,0 +1,13 @@
+2026-12-23 11:33:18,378 | INFO | Log file: C:\prediction-hotel-cancelled\logs\20261223_113318_evaluate_fnn_main_test.log
+2026-12-23 11:33:18,379 | WARNING | Split UJI: jalankan sekali, setelah model dan threshold dipilih dari validasi.
+2026-12-23 11:33:20,491 | INFO | Seed 42 | {'pr_auc': 0.7644, 'roc_auc': 0.7997, 'accuracy': 0.7366, 'precision': 0.7002, 'recall': 0.6135, 'f1': 0.654, 'brier': 0.1775, 'threshold': 0.3605}
+2026-12-23 11:33:20,612 | INFO | Seed 43 | {'pr_auc': 0.7681, 'roc_auc': 0.802, 'accuracy': 0.7234, 'precision': 0.6433, 'recall': 0.7145, 'f1': 0.677, 'brier': 0.177, 'threshold': 0.2742}
+2026-12-23 11:33:20,734 | INFO | Seed 44 | {'pr_auc': 0.762, 'roc_auc': 0.7976, 'accuracy': 0.7345, 'precision': 0.6785, 'recall': 0.6568, 'f1': 0.6675, 'brier': 0.1769, 'threshold': 0.3738}
+2026-12-23 11:33:20,736 | INFO | pr_auc     mean=0.7649 std=0.0025
+2026-12-23 11:33:20,736 | INFO | roc_auc    mean=0.7998 std=0.0018
+2026-12-23 11:33:20,737 | INFO | accuracy   mean=0.7315 std=0.0058
+2026-12-23 11:33:20,737 | INFO | precision  mean=0.6740 std=0.0235
+2026-12-23 11:33:20,737 | INFO | recall     mean=0.6616 std=0.0414
+2026-12-23 11:33:20,738 | INFO | f1         mean=0.6662 std=0.0094
+2026-12-23 11:33:20,738 | INFO | brier      mean=0.1771 std=0.0002
+2026-12-23 11:33:20,964 | INFO | Selesai. Ringkasan ditambahkan ke C:\prediction-hotel-cancelled\reports\metrics.csv

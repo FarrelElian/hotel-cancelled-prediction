@@ -1,0 +1,214 @@
+2026-12-23 08:59:38,594 | INFO | Log file: C:\prediction-hotel-cancelled\logs\20261223_085938_train_fnn_main.log
+2026-12-23 08:59:41,636 | INFO | Argumen: {'model': 'fnn', 'features': 'main', 'trials': 10, 'seeds': None, 'class_weight': False, 'quick': False}
+2026-12-23 08:59:41,642 | INFO | Versi: {'python': '3.13.7', 'numpy': '2.5.5', 'pandas': '3.1.2', 'scikit-learn': '1.10.0', 'xgboost': '3.5.0', 'torch': '2.16.0', 'pytorch-tabnet': '4.1.0', 'shap': '0.54.1'}
+2026-12-23 08:59:41,799 | INFO | Train (78589, 36) | Val (18442, 36)
+2026-12-23 08:59:41,799 | INFO | Fitur numerik (15): ['lead_time', 'arrival_date_week_number', 'arrival_date_day_of_month', 'stays_in_weekend_nights', 'stays_in_week_nights', 'adults', 'children', 'babies', 'is_repeated_guest', 'previous_cancellations', 'previous_bookings_not_canceled', 'total_of_special_requests', 'total_nights', 'total_guests', 'has_company']
+2026-12-23 08:59:41,800 | INFO | Fitur kategori (9): ['hotel', 'arrival_date_month', 'meal', 'market_segment', 'distribution_channel', 'reserved_room_type', 'customer_type', 'agent', 'company']
+2026-12-23 08:59:41,801 | INFO | Tingkat pembatalan train=0.3622 val=0.3653
+2026-12-23 08:59:41,932 | INFO | Dimensi kategori (termasuk 'Other'): {'hotel': 3, 'arrival_date_month': 13, 'meal': 6, 'market_segment': 8, 'distribution_channel': 5, 'reserved_room_type': 9, 'customer_type': 5, 'agent': 72, 'company': 10}
+2026-12-23 08:59:46,070 | INFO | FNN epoch 01 | train_loss=0.4698 | val_pr_auc=0.7753
+2026-12-23 08:59:47,622 | INFO | FNN epoch 02 | train_loss=0.4077 | val_pr_auc=0.7792
+2026-12-23 08:59:49,353 | INFO | FNN epoch 03 | train_loss=0.3892 | val_pr_auc=0.7758
+2026-12-23 08:59:51,385 | INFO | FNN epoch 04 | train_loss=0.3803 | val_pr_auc=0.7818
+2026-12-23 08:59:53,138 | INFO | FNN epoch 05 | train_loss=0.3728 | val_pr_auc=0.7758
+2026-12-23 08:59:54,832 | INFO | FNN epoch 06 | train_loss=0.3673 | val_pr_auc=0.7654
+2026-12-23 08:59:56,321 | INFO | FNN epoch 07 | train_loss=0.3641 | val_pr_auc=0.7794
+2026-12-23 08:59:57,784 | INFO | FNN epoch 08 | train_loss=0.3595 | val_pr_auc=0.7700
+2026-12-23 08:59:59,230 | INFO | FNN epoch 09 | train_loss=0.3588 | val_pr_auc=0.7737
+2026-12-23 09:00:00,688 | INFO | FNN epoch 10 | train_loss=0.3547 | val_pr_auc=0.7784
+2026-12-23 09:00:00,688 | INFO | FNN early stopping di epoch 10
+2026-12-23 09:00:00,765 | INFO | Trial 1/10 | val_pr_auc=0.7818 | 18.6s | {'hidden': [256, 128, 64], 'dropout': 0.2755513759008209, 'lr': 0.0021395256817403918, 'weight_decay': 0.0001236243687952708, 'batch_size': 1024}
+2026-12-23 09:00:03,393 | INFO | FNN epoch 01 | train_loss=0.4824 | val_pr_auc=0.7776
+2026-12-23 09:00:05,844 | INFO | FNN epoch 02 | train_loss=0.4242 | val_pr_auc=0.7836
+2026-12-23 09:00:08,385 | INFO | FNN epoch 03 | train_loss=0.4074 | val_pr_auc=0.7814
+2026-12-23 09:00:10,987 | INFO | FNN epoch 04 | train_loss=0.3984 | val_pr_auc=0.7798
+2026-12-23 09:00:13,482 | INFO | FNN epoch 05 | train_loss=0.3929 | val_pr_auc=0.7776
+2026-12-23 09:00:16,114 | INFO | FNN epoch 06 | train_loss=0.3883 | val_pr_auc=0.7736
+2026-12-23 09:00:18,927 | INFO | FNN epoch 07 | train_loss=0.3840 | val_pr_auc=0.7880
+2026-12-23 09:00:21,635 | INFO | FNN epoch 08 | train_loss=0.3816 | val_pr_auc=0.7785
+2026-12-23 09:00:24,369 | INFO | FNN epoch 09 | train_loss=0.3780 | val_pr_auc=0.7900
+2026-12-23 09:00:27,111 | INFO | FNN epoch 10 | train_loss=0.3787 | val_pr_auc=0.7797
+2026-12-23 09:00:29,821 | INFO | FNN epoch 11 | train_loss=0.3756 | val_pr_auc=0.7890
+2026-12-23 09:00:32,587 | INFO | FNN epoch 12 | train_loss=0.3735 | val_pr_auc=0.7875
+2026-12-23 09:00:35,372 | INFO | FNN epoch 13 | train_loss=0.3728 | val_pr_auc=0.7780
+2026-12-23 09:00:38,144 | INFO | FNN epoch 14 | train_loss=0.3737 | val_pr_auc=0.7797
+2026-12-23 09:00:40,896 | INFO | FNN epoch 15 | train_loss=0.3722 | val_pr_auc=0.7892
+2026-12-23 09:00:40,896 | INFO | FNN early stopping di epoch 15
+2026-12-23 09:00:40,968 | INFO | Trial 2/10 | val_pr_auc=0.7900 | 40.2s | {'hidden': [256, 128, 64], 'dropout': 0.49024894065470237, 'lr': 0.0016344349571982175, 'weight_decay': 0.0002281355236625612, 'batch_size': 256}
+2026-12-23 09:00:42,737 | INFO | FNN epoch 01 | train_loss=0.5002 | val_pr_auc=0.7731
+2026-12-23 09:00:44,592 | INFO | FNN epoch 02 | train_loss=0.4317 | val_pr_auc=0.7761
+2026-12-23 09:00:46,512 | INFO | FNN epoch 03 | train_loss=0.4128 | val_pr_auc=0.7748
+2026-12-23 09:00:48,305 | INFO | FNN epoch 04 | train_loss=0.4049 | val_pr_auc=0.7743
+2026-12-23 09:00:50,574 | INFO | FNN epoch 05 | train_loss=0.3975 | val_pr_auc=0.7770
+2026-12-23 09:00:52,310 | INFO | FNN epoch 06 | train_loss=0.3915 | val_pr_auc=0.7798
+2026-12-23 09:00:54,087 | INFO | FNN epoch 07 | train_loss=0.3871 | val_pr_auc=0.7756
+2026-12-23 09:00:55,902 | INFO | FNN epoch 08 | train_loss=0.3825 | val_pr_auc=0.7791
+2026-12-23 09:00:58,011 | INFO | FNN epoch 09 | train_loss=0.3780 | val_pr_auc=0.7828
+2026-12-23 09:00:59,707 | INFO | FNN epoch 10 | train_loss=0.3777 | val_pr_auc=0.7771
+2026-12-23 09:01:01,466 | INFO | FNN epoch 11 | train_loss=0.3739 | val_pr_auc=0.7815
+2026-12-23 09:01:03,266 | INFO | FNN epoch 12 | train_loss=0.3719 | val_pr_auc=0.7783
+2026-12-23 09:01:04,971 | INFO | FNN epoch 13 | train_loss=0.3707 | val_pr_auc=0.7745
+2026-12-23 09:01:06,592 | INFO | FNN epoch 14 | train_loss=0.3692 | val_pr_auc=0.7781
+2026-12-23 09:01:08,347 | INFO | FNN epoch 15 | train_loss=0.3666 | val_pr_auc=0.7769
+2026-12-23 09:01:08,347 | INFO | FNN early stopping di epoch 15
+2026-12-23 09:01:08,404 | INFO | Trial 3/10 | val_pr_auc=0.7828 | 27.4s | {'hidden': [128, 64], 'dropout': 0.28015437515822683, 'lr': 0.0005558500244230407, 'weight_decay': 0.0006029689748608115, 'batch_size': 256}
+2026-12-23 09:01:11,709 | INFO | FNN epoch 01 | train_loss=0.4913 | val_pr_auc=0.7776
+2026-12-23 09:01:15,114 | INFO | FNN epoch 02 | train_loss=0.4265 | val_pr_auc=0.7719
+2026-12-23 09:01:18,486 | INFO | FNN epoch 03 | train_loss=0.4087 | val_pr_auc=0.7816
+2026-12-23 09:01:22,052 | INFO | FNN epoch 04 | train_loss=0.3982 | val_pr_auc=0.7801
+2026-12-23 09:01:25,466 | INFO | FNN epoch 05 | train_loss=0.3916 | val_pr_auc=0.7803
+2026-12-23 09:01:28,924 | INFO | FNN epoch 06 | train_loss=0.3833 | val_pr_auc=0.7805
+2026-12-23 09:01:32,292 | INFO | FNN epoch 07 | train_loss=0.3795 | val_pr_auc=0.7775
+2026-12-23 09:01:36,223 | INFO | FNN epoch 08 | train_loss=0.3759 | val_pr_auc=0.7811
+2026-12-23 09:01:42,431 | INFO | FNN epoch 09 | train_loss=0.3700 | val_pr_auc=0.7782
+2026-12-23 09:01:42,432 | INFO | FNN early stopping di epoch 9
+2026-12-23 09:01:42,614 | INFO | Trial 4/10 | val_pr_auc=0.7816 | 34.2s | {'hidden': [512, 256, 128], 'dropout': 0.42910464530833203, 'lr': 0.000679355410572844, 'weight_decay': 4.80525196915746e-06, 'batch_size': 512}
+2026-12-23 09:01:45,866 | INFO | FNN epoch 01 | train_loss=0.4329 | val_pr_auc=0.7706
+2026-12-23 09:01:49,299 | INFO | FNN epoch 02 | train_loss=0.3827 | val_pr_auc=0.7702
+2026-12-23 09:01:52,337 | INFO | FNN epoch 03 | train_loss=0.3681 | val_pr_auc=0.7699
+2026-12-23 09:01:55,689 | INFO | FNN epoch 04 | train_loss=0.3604 | val_pr_auc=0.7722
+2026-12-23 09:01:58,236 | INFO | FNN epoch 05 | train_loss=0.3550 | val_pr_auc=0.7640
+2026-12-23 09:02:00,382 | INFO | FNN epoch 06 | train_loss=0.3501 | val_pr_auc=0.7688
+2026-12-23 09:02:03,141 | INFO | FNN epoch 07 | train_loss=0.3453 | val_pr_auc=0.7701
+2026-12-23 09:02:05,312 | INFO | FNN epoch 08 | train_loss=0.3418 | val_pr_auc=0.7747
+2026-12-23 09:02:07,555 | INFO | FNN epoch 09 | train_loss=0.3394 | val_pr_auc=0.7622
+2026-12-23 09:02:11,073 | INFO | FNN epoch 10 | train_loss=0.3368 | val_pr_auc=0.7643
+2026-12-23 09:02:13,570 | INFO | FNN epoch 11 | train_loss=0.3345 | val_pr_auc=0.7627
+2026-12-23 09:02:16,239 | INFO | FNN epoch 12 | train_loss=0.3322 | val_pr_auc=0.7604
+2026-12-23 09:02:18,445 | INFO | FNN epoch 13 | train_loss=0.3292 | val_pr_auc=0.7557
+2026-12-23 09:02:20,719 | INFO | FNN epoch 14 | train_loss=0.3264 | val_pr_auc=0.7749
+2026-12-23 09:02:22,868 | INFO | FNN epoch 15 | train_loss=0.3250 | val_pr_auc=0.7684
+2026-12-23 09:02:24,979 | INFO | FNN epoch 16 | train_loss=0.3239 | val_pr_auc=0.7507
+2026-12-23 09:02:27,327 | INFO | FNN epoch 17 | train_loss=0.3202 | val_pr_auc=0.7570
+2026-12-23 09:02:29,739 | INFO | FNN epoch 18 | train_loss=0.3191 | val_pr_auc=0.7503
+2026-12-23 09:02:32,288 | INFO | FNN epoch 19 | train_loss=0.3186 | val_pr_auc=0.7596
+2026-12-23 09:02:34,450 | INFO | FNN epoch 20 | train_loss=0.3152 | val_pr_auc=0.7597
+2026-12-23 09:02:34,450 | INFO | FNN early stopping di epoch 20
+2026-12-23 09:02:34,551 | INFO | Trial 5/10 | val_pr_auc=0.7749 | 51.9s | {'hidden': [256, 128, 64], 'dropout': 0.12552690244167014, 'lr': 0.0019640720092681083, 'weight_decay': 7.852233350555956e-05, 'batch_size': 512}
+2026-12-23 09:02:36,402 | INFO | FNN epoch 01 | train_loss=0.4552 | val_pr_auc=0.7747
+2026-12-23 09:02:38,197 | INFO | FNN epoch 02 | train_loss=0.3991 | val_pr_auc=0.7737
+2026-12-23 09:02:40,000 | INFO | FNN epoch 03 | train_loss=0.3817 | val_pr_auc=0.7701
+2026-12-23 09:02:41,697 | INFO | FNN epoch 04 | train_loss=0.3761 | val_pr_auc=0.7753
+2026-12-23 09:02:43,541 | INFO | FNN epoch 05 | train_loss=0.3702 | val_pr_auc=0.7661
+2026-12-23 09:02:45,372 | INFO | FNN epoch 06 | train_loss=0.3658 | val_pr_auc=0.7726
+2026-12-23 09:02:47,119 | INFO | FNN epoch 07 | train_loss=0.3636 | val_pr_auc=0.7691
+2026-12-23 09:02:48,830 | INFO | FNN epoch 08 | train_loss=0.3612 | val_pr_auc=0.7781
+2026-12-23 09:02:50,468 | INFO | FNN epoch 09 | train_loss=0.3594 | val_pr_auc=0.7733
+2026-12-23 09:02:52,039 | INFO | FNN epoch 10 | train_loss=0.3577 | val_pr_auc=0.7637
+2026-12-23 09:02:53,562 | INFO | FNN epoch 11 | train_loss=0.3591 | val_pr_auc=0.7807
+2026-12-23 09:02:55,095 | INFO | FNN epoch 12 | train_loss=0.3558 | val_pr_auc=0.7876
+2026-12-23 09:02:56,585 | INFO | FNN epoch 13 | train_loss=0.3532 | val_pr_auc=0.7710
+2026-12-23 09:02:58,142 | INFO | FNN epoch 14 | train_loss=0.3523 | val_pr_auc=0.7780
+2026-12-23 09:02:59,748 | INFO | FNN epoch 15 | train_loss=0.3520 | val_pr_auc=0.7800
+2026-12-23 09:03:01,298 | INFO | FNN epoch 16 | train_loss=0.3523 | val_pr_auc=0.7515
+2026-12-23 09:03:02,831 | INFO | FNN epoch 17 | train_loss=0.3511 | val_pr_auc=0.7734
+2026-12-23 09:03:04,389 | INFO | FNN epoch 18 | train_loss=0.3510 | val_pr_auc=0.7823
+2026-12-23 09:03:04,389 | INFO | FNN early stopping di epoch 18
+2026-12-23 09:03:04,472 | INFO | Trial 6/10 | val_pr_auc=0.7876 | 29.9s | {'hidden': [256, 128, 64], 'dropout': 0.24181038725194737, 'lr': 0.0029163364723966646, 'weight_decay': 0.0004779289783449201, 'batch_size': 1024}
+2026-12-23 09:03:07,678 | INFO | FNN epoch 01 | train_loss=0.4591 | val_pr_auc=0.7681
+2026-12-23 09:03:11,304 | INFO | FNN epoch 02 | train_loss=0.3979 | val_pr_auc=0.7570
+2026-12-23 09:03:15,359 | INFO | FNN epoch 03 | train_loss=0.3816 | val_pr_auc=0.7733
+2026-12-23 09:03:18,502 | INFO | FNN epoch 04 | train_loss=0.3711 | val_pr_auc=0.7668
+2026-12-23 09:03:26,410 | INFO | FNN epoch 05 | train_loss=0.3631 | val_pr_auc=0.7761
+2026-12-23 09:03:36,536 | INFO | FNN epoch 06 | train_loss=0.3571 | val_pr_auc=0.7735
+2026-12-23 09:03:47,645 | INFO | FNN epoch 07 | train_loss=0.3520 | val_pr_auc=0.7698
+2026-12-23 09:03:58,693 | INFO | FNN epoch 08 | train_loss=0.3462 | val_pr_auc=0.7674
+2026-12-23 09:04:09,657 | INFO | FNN epoch 09 | train_loss=0.3439 | val_pr_auc=0.7709
+2026-12-23 09:04:20,517 | INFO | FNN epoch 10 | train_loss=0.3401 | val_pr_auc=0.7628
+2026-12-23 09:04:31,318 | INFO | FNN epoch 11 | train_loss=0.3373 | val_pr_auc=0.7676
+2026-12-23 09:04:31,319 | INFO | FNN early stopping di epoch 11
+2026-12-23 09:04:31,780 | INFO | Trial 7/10 | val_pr_auc=0.7761 | 87.3s | {'hidden': [512, 256, 128], 'dropout': 0.17785548314078703, 'lr': 0.0007245447342196175, 'weight_decay': 1.353353646221312e-06, 'batch_size': 1024}
+2026-12-23 09:04:37,083 | INFO | FNN epoch 01 | train_loss=0.4718 | val_pr_auc=0.7760
+2026-12-23 09:04:42,912 | INFO | FNN epoch 02 | train_loss=0.4179 | val_pr_auc=0.7767
+2026-12-23 09:04:48,733 | INFO | FNN epoch 03 | train_loss=0.4031 | val_pr_auc=0.7788
+2026-12-23 09:04:54,720 | INFO | FNN epoch 04 | train_loss=0.3958 | val_pr_auc=0.7728
+2026-12-23 09:05:00,313 | INFO | FNN epoch 05 | train_loss=0.3909 | val_pr_auc=0.7850
+2026-12-23 09:05:06,091 | INFO | FNN epoch 06 | train_loss=0.3876 | val_pr_auc=0.7847
+2026-12-23 09:05:11,497 | INFO | FNN epoch 07 | train_loss=0.3857 | val_pr_auc=0.7875
+2026-12-23 09:05:16,642 | INFO | FNN epoch 08 | train_loss=0.3839 | val_pr_auc=0.7890
+2026-12-23 09:05:21,944 | INFO | FNN epoch 09 | train_loss=0.3803 | val_pr_auc=0.7946
+2026-12-23 09:05:27,286 | INFO | FNN epoch 10 | train_loss=0.3817 | val_pr_auc=0.7758
+2026-12-23 09:05:32,698 | INFO | FNN epoch 11 | train_loss=0.3788 | val_pr_auc=0.7909
+2026-12-23 09:05:38,359 | INFO | FNN epoch 12 | train_loss=0.3770 | val_pr_auc=0.7918
+2026-12-23 09:05:42,927 | INFO | FNN epoch 13 | train_loss=0.3775 | val_pr_auc=0.7797
+2026-12-23 09:05:48,675 | INFO | FNN epoch 14 | train_loss=0.3778 | val_pr_auc=0.7864
+2026-12-23 09:05:54,069 | INFO | FNN epoch 15 | train_loss=0.3771 | val_pr_auc=0.7775
+2026-12-23 09:05:54,069 | INFO | FNN early stopping di epoch 15
+2026-12-23 09:05:54,209 | INFO | Trial 8/10 | val_pr_auc=0.7946 | 82.4s | {'hidden': [128, 64], 'dropout': 0.37321958129698185, 'lr': 0.0015621206990129289, 'weight_decay': 0.0007989676538770209, 'batch_size': 256}
+2026-12-23 09:06:00,067 | INFO | FNN epoch 01 | train_loss=0.4823 | val_pr_auc=0.7737
+2026-12-23 09:06:05,011 | INFO | FNN epoch 02 | train_loss=0.4203 | val_pr_auc=0.7757
+2026-12-23 09:06:10,425 | INFO | FNN epoch 03 | train_loss=0.4039 | val_pr_auc=0.7737
+2026-12-23 09:06:15,667 | INFO | FNN epoch 04 | train_loss=0.3976 | val_pr_auc=0.7747
+2026-12-23 09:06:20,981 | INFO | FNN epoch 05 | train_loss=0.3915 | val_pr_auc=0.7760
+2026-12-23 09:06:26,224 | INFO | FNN epoch 06 | train_loss=0.3852 | val_pr_auc=0.7770
+2026-12-23 09:06:32,287 | INFO | FNN epoch 07 | train_loss=0.3808 | val_pr_auc=0.7774
+2026-12-23 09:06:38,399 | INFO | FNN epoch 08 | train_loss=0.3765 | val_pr_auc=0.7736
+2026-12-23 09:06:43,398 | INFO | FNN epoch 09 | train_loss=0.3730 | val_pr_auc=0.7759
+2026-12-23 09:06:48,805 | INFO | FNN epoch 10 | train_loss=0.3717 | val_pr_auc=0.7710
+2026-12-23 09:06:54,080 | INFO | FNN epoch 11 | train_loss=0.3686 | val_pr_auc=0.7731
+2026-12-23 09:06:59,071 | INFO | FNN epoch 12 | train_loss=0.3667 | val_pr_auc=0.7724
+2026-12-23 09:07:04,064 | INFO | FNN epoch 13 | train_loss=0.3656 | val_pr_auc=0.7691
+2026-12-23 09:07:04,064 | INFO | FNN early stopping di epoch 13
+2026-12-23 09:07:04,345 | INFO | Trial 9/10 | val_pr_auc=0.7774 | 70.1s | {'hidden': [128, 64], 'dropout': 0.24818388241394757, 'lr': 0.0007302422785710835, 'weight_decay': 3.7018095991126953e-06, 'batch_size': 256}
+2026-12-23 09:07:09,370 | INFO | FNN epoch 01 | train_loss=0.5217 | val_pr_auc=0.7700
+2026-12-23 09:07:15,519 | INFO | FNN epoch 02 | train_loss=0.4462 | val_pr_auc=0.7763
+2026-12-23 09:07:20,995 | INFO | FNN epoch 03 | train_loss=0.4251 | val_pr_auc=0.7758
+2026-12-23 09:07:27,138 | INFO | FNN epoch 04 | train_loss=0.4163 | val_pr_auc=0.7753
+2026-12-23 09:07:32,849 | INFO | FNN epoch 05 | train_loss=0.4085 | val_pr_auc=0.7799
+2026-12-23 09:07:38,491 | INFO | FNN epoch 06 | train_loss=0.4023 | val_pr_auc=0.7827
+2026-12-23 09:07:43,848 | INFO | FNN epoch 07 | train_loss=0.3974 | val_pr_auc=0.7793
+2026-12-23 09:07:49,253 | INFO | FNN epoch 08 | train_loss=0.3921 | val_pr_auc=0.7795
+2026-12-23 09:07:54,465 | INFO | FNN epoch 09 | train_loss=0.3881 | val_pr_auc=0.7786
+2026-12-23 09:07:59,708 | INFO | FNN epoch 10 | train_loss=0.3866 | val_pr_auc=0.7791
+2026-12-23 09:08:05,268 | INFO | FNN epoch 11 | train_loss=0.3837 | val_pr_auc=0.7800
+2026-12-23 09:08:10,877 | INFO | FNN epoch 12 | train_loss=0.3812 | val_pr_auc=0.7757
+2026-12-23 09:08:10,878 | INFO | FNN early stopping di epoch 12
+2026-12-23 09:08:11,172 | INFO | Trial 10/10 | val_pr_auc=0.7827 | 66.8s | {'hidden': [128, 64], 'dropout': 0.2902819704903735, 'lr': 0.00037350052694018156, 'weight_decay': 0.0001021979028708349, 'batch_size': 256}
+2026-12-23 09:08:11,172 | INFO | Parameter terbaik: {'hidden': [128, 64], 'dropout': 0.37321958129698185, 'lr': 0.0015621206990129289, 'weight_decay': 0.0007989676538770209, 'batch_size': 256} (val_pr_auc=0.7946)
+2026-12-23 09:08:16,265 | INFO | FNN epoch 01 | train_loss=0.4718 | val_pr_auc=0.7760
+2026-12-23 09:08:21,686 | INFO | FNN epoch 02 | train_loss=0.4179 | val_pr_auc=0.7767
+2026-12-23 09:08:27,057 | INFO | FNN epoch 03 | train_loss=0.4031 | val_pr_auc=0.7788
+2026-12-23 09:08:32,720 | INFO | FNN epoch 04 | train_loss=0.3958 | val_pr_auc=0.7728
+2026-12-23 09:08:38,820 | INFO | FNN epoch 05 | train_loss=0.3909 | val_pr_auc=0.7850
+2026-12-23 09:08:42,327 | INFO | FNN epoch 06 | train_loss=0.3876 | val_pr_auc=0.7847
+2026-12-23 09:08:44,333 | INFO | FNN epoch 07 | train_loss=0.3857 | val_pr_auc=0.7875
+2026-12-23 09:08:46,122 | INFO | FNN epoch 08 | train_loss=0.3839 | val_pr_auc=0.7890
+2026-12-23 09:08:47,832 | INFO | FNN epoch 09 | train_loss=0.3803 | val_pr_auc=0.7946
+2026-12-23 09:08:49,789 | INFO | FNN epoch 10 | train_loss=0.3817 | val_pr_auc=0.7758
+2026-12-23 09:08:53,561 | INFO | FNN epoch 11 | train_loss=0.3788 | val_pr_auc=0.7909
+2026-12-23 09:08:56,780 | INFO | FNN epoch 12 | train_loss=0.3770 | val_pr_auc=0.7918
+2026-12-23 09:08:58,956 | INFO | FNN epoch 13 | train_loss=0.3775 | val_pr_auc=0.7797
+2026-12-23 09:09:01,121 | INFO | FNN epoch 14 | train_loss=0.3778 | val_pr_auc=0.7864
+2026-12-23 09:09:03,747 | INFO | FNN epoch 15 | train_loss=0.3771 | val_pr_auc=0.7775
+2026-12-23 09:09:03,749 | INFO | FNN early stopping di epoch 15
+2026-12-23 09:09:03,916 | INFO | Seed 42 | 52.6s | val: {'pr_auc': 0.7945862836211535, 'roc_auc': 0.8414251459348658, 'accuracy': 0.7761088819000108, 'precision': 0.7048561999057048, 'recall': 0.6658254156769596, 'f1': 0.6847850980990915, 'brier': 0.1492994874715805, 'threshold': 0.3605082035064697}
+2026-12-23 09:09:09,169 | INFO | FNN epoch 01 | train_loss=0.4692 | val_pr_auc=0.7720
+2026-12-23 09:09:13,747 | INFO | FNN epoch 02 | train_loss=0.4181 | val_pr_auc=0.7818
+2026-12-23 09:09:18,447 | INFO | FNN epoch 03 | train_loss=0.4043 | val_pr_auc=0.7718
+2026-12-23 09:09:23,253 | INFO | FNN epoch 04 | train_loss=0.3961 | val_pr_auc=0.7714
+2026-12-23 09:09:27,790 | INFO | FNN epoch 05 | train_loss=0.3893 | val_pr_auc=0.7829
+2026-12-23 09:09:32,286 | INFO | FNN epoch 06 | train_loss=0.3865 | val_pr_auc=0.7852
+2026-12-23 09:09:37,330 | INFO | FNN epoch 07 | train_loss=0.3852 | val_pr_auc=0.7692
+2026-12-23 09:09:42,660 | INFO | FNN epoch 08 | train_loss=0.3830 | val_pr_auc=0.7781
+2026-12-23 09:09:47,193 | INFO | FNN epoch 09 | train_loss=0.3802 | val_pr_auc=0.7699
+2026-12-23 09:09:51,663 | INFO | FNN epoch 10 | train_loss=0.3811 | val_pr_auc=0.7700
+2026-12-23 09:09:56,172 | INFO | FNN epoch 11 | train_loss=0.3784 | val_pr_auc=0.7906
+2026-12-23 09:10:00,813 | INFO | FNN epoch 12 | train_loss=0.3778 | val_pr_auc=0.7831
+2026-12-23 09:10:05,291 | INFO | FNN epoch 13 | train_loss=0.3775 | val_pr_auc=0.7794
+2026-12-23 09:10:09,708 | INFO | FNN epoch 14 | train_loss=0.3770 | val_pr_auc=0.7801
+2026-12-23 09:10:14,295 | INFO | FNN epoch 15 | train_loss=0.3768 | val_pr_auc=0.7803
+2026-12-23 09:10:18,686 | INFO | FNN epoch 16 | train_loss=0.3750 | val_pr_auc=0.7724
+2026-12-23 09:10:23,173 | INFO | FNN epoch 17 | train_loss=0.3755 | val_pr_auc=0.7813
+2026-12-23 09:10:23,174 | INFO | FNN early stopping di epoch 17
+2026-12-23 09:10:23,297 | INFO | Seed 43 | 79.3s | val: {'pr_auc': 0.7906185873188747, 'roc_auc': 0.8378083208846349, 'accuracy': 0.7533347793081011, 'precision': 0.6353174112114838, 'recall': 0.7621733966745843, 'f1': 0.6929877843018155, 'brier': 0.15123344957828522, 'threshold': 0.2742280662059784}
+2026-12-23 09:10:28,059 | INFO | FNN epoch 01 | train_loss=0.4694 | val_pr_auc=0.7737
+2026-12-23 09:10:32,619 | INFO | FNN epoch 02 | train_loss=0.4188 | val_pr_auc=0.7818
+2026-12-23 09:10:37,297 | INFO | FNN epoch 03 | train_loss=0.4018 | val_pr_auc=0.7754
+2026-12-23 09:10:43,001 | INFO | FNN epoch 04 | train_loss=0.3940 | val_pr_auc=0.7763
+2026-12-23 09:10:47,484 | INFO | FNN epoch 05 | train_loss=0.3896 | val_pr_auc=0.7714
+2026-12-23 09:10:51,959 | INFO | FNN epoch 06 | train_loss=0.3863 | val_pr_auc=0.7755
+2026-12-23 09:10:56,380 | INFO | FNN epoch 07 | train_loss=0.3843 | val_pr_auc=0.7658
+2026-12-23 09:11:00,976 | INFO | FNN epoch 08 | train_loss=0.3829 | val_pr_auc=0.7680
+2026-12-23 09:11:00,977 | INFO | FNN early stopping di epoch 8
+2026-12-23 09:11:01,129 | INFO | Seed 44 | 37.7s | val: {'pr_auc': 0.7817908742842068, 'roc_auc': 0.8311330994154894, 'accuracy': 0.7717167335429996, 'precision': 0.6920036485253876, 'recall': 0.6757719714964371, 'f1': 0.6837914976716238, 'brier': 0.15388882160186768, 'threshold': 0.37380823493003845}
+2026-12-23 09:11:01,315 | INFO | Selesai. PR-AUC validasi: 0.7890 +- 0.0053 (seed terbaik=42). Bundle: C:\prediction-hotel-cancelled\models\fnn_main.joblib

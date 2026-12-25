@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Perbandingan model{% endblock %}
+{% block content %}
+<main class="page">
+  <h1>Perbandingan model</h1>
+  <p class="lede">Rata-rata dan simpangan baku dari beberapa seed. PR-AUC adalah metrik utama; Brier makin kecil makin baik.</p>
+  {% if note %}<p class="notice">{{ note }}</p>{% endif %}
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Split</th><th>Fitur</th><th>Model</th><th>PR-AUC</th><th>F1</th><th>Recall</th><th>Precision</th><th>Accuracy</th><th>Brier</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr><td>{{ r.split }}</td><td>{{ r.features }}</td><td>{{ r.model }}</td><td>{{ r.pr_auc }}</td><td>{{ r.f1 }}</td><td>{{ r.recall }}</td><td>{{ r.precision }}</td><td>{{ r.accuracy }}</td><td>{{ r.brier }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

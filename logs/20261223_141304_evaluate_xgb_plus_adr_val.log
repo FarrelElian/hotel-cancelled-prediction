@@ -1,0 +1,12 @@
+2026-12-23 14:13:04,450 | INFO | Log file: C:\prediction-hotel-cancelled\logs\20261223_141304_evaluate_xgb_plus_adr_val.log
+2026-12-23 14:13:04,985 | INFO | Seed 42 | {'pr_auc': 0.7977, 'roc_auc': 0.8531, 'accuracy': 0.7559, 'precision': 0.631, 'recall': 0.7985, 'f1': 0.705, 'brier': 0.1483, 'threshold': 0.2538}
+2026-12-23 14:13:05,176 | INFO | Seed 43 | {'pr_auc': 0.789, 'roc_auc': 0.8462, 'accuracy': 0.7578, 'precision': 0.6336, 'recall': 0.7991, 'f1': 0.7068, 'brier': 0.1594, 'threshold': 0.2875}
+2026-12-23 14:13:05,457 | INFO | Seed 44 | {'pr_auc': 0.7962, 'roc_auc': 0.8521, 'accuracy': 0.765, 'precision': 0.6502, 'recall': 0.772, 'f1': 0.7059, 'brier': 0.1491, 'threshold': 0.2649}
+2026-12-23 14:13:05,461 | INFO | pr_auc     mean=0.7943 std=0.0038
+2026-12-23 14:13:05,462 | INFO | roc_auc    mean=0.8505 std=0.0030
+2026-12-23 14:13:05,463 | INFO | accuracy   mean=0.7596 std=0.0039
+2026-12-23 14:13:05,464 | INFO | precision  mean=0.6383 std=0.0085
+2026-12-23 14:13:05,464 | INFO | recall     mean=0.7899 std=0.0127
+2026-12-23 14:13:05,465 | INFO | f1         mean=0.7059 std=0.0007
+2026-12-23 14:13:05,466 | INFO | brier      mean=0.1523 std=0.0050
+2026-12-23 14:13:05,981 | INFO | Selesai. Ringkasan ditambahkan ke C:\prediction-hotel-cancelled\reports\metrics.csv

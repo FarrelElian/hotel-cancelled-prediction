@@ -1,0 +1,36 @@
+2026-12-25 19:24:59,202 | INFO | Log file: C:\prediction-hotel-cancelled\logs\20261225_192459_train_xgb_no_customer_type.log
+2026-12-25 19:24:59,226 | INFO | Argumen: {'model': 'xgb', 'features': 'no_customer_type', 'trials': 10, 'seeds': 3, 'class_weight': False, 'quick': False}
+2026-12-25 19:24:59,247 | INFO | Versi: {'python': '3.13.7', 'numpy': '2.5.5', 'pandas': '3.1.2', 'scikit-learn': '1.10.0', 'xgboost': '3.5.0', 'torch': '2.16.0', 'pytorch-tabnet': '4.1.0', 'shap': '0.54.1'}
+2026-12-25 19:24:59,419 | INFO | Train (78589, 36) | Val (18442, 36)
+2026-12-25 19:24:59,420 | INFO | Fitur numerik (15): ['lead_time', 'arrival_date_week_number', 'arrival_date_day_of_month', 'stays_in_weekend_nights', 'stays_in_week_nights', 'adults', 'children', 'babies', 'is_repeated_guest', 'previous_cancellations', 'previous_bookings_not_canceled', 'total_of_special_requests', 'total_nights', 'total_guests', 'has_company']
+2026-12-25 19:24:59,420 | INFO | Fitur kategori (8): ['hotel', 'arrival_date_month', 'meal', 'market_segment', 'distribution_channel', 'reserved_room_type', 'agent', 'company']
+2026-12-25 19:24:59,421 | INFO | Tingkat pembatalan train=0.3622 val=0.3653
+2026-12-25 19:24:59,521 | INFO | Dimensi kategori (termasuk 'Other'): {'hotel': 3, 'arrival_date_month': 13, 'meal': 6, 'market_segment': 8, 'distribution_channel': 5, 'reserved_room_type': 9, 'agent': 72, 'company': 10}
+2026-12-25 19:25:13,745 | INFO | XGB best_iteration=964 best_val_aucpr=0.7145
+2026-12-25 19:25:13,850 | INFO | Trial 1/10 | val_pr_auc=0.7149 | 14.1s | {'max_depth': 3, 'learning_rate': 0.03719991706743077, 'subsample': 0.943439167964553, 'colsample_bytree': 0.8486840145296819, 'min_child_weight': 7, 'reg_lambda': 0.1719663089359835}
+2026-12-25 19:25:18,464 | INFO | XGB best_iteration=223 best_val_aucpr=0.7203
+2026-12-25 19:25:18,549 | INFO | Trial 2/10 | val_pr_auc=0.7207 | 4.7s | {'max_depth': 6, 'learning_rate': 0.09760714560739732, 'subsample': 0.9144257221107815, 'colsample_bytree': 0.5640568163377729, 'min_child_weight': 9, 'reg_lambda': 1.3364873262181098}
+2026-12-25 19:25:21,489 | INFO | XGB best_iteration=122 best_val_aucpr=0.6994
+2026-12-25 19:25:21,561 | INFO | Trial 3/10 | val_pr_auc=0.7000 | 3.0s | {'max_depth': 6, 'learning_rate': 0.1602486891017624, 'subsample': 0.8575460480322659, 'colsample_bytree': 0.911380806635415, 'min_child_weight': 4, 'reg_lambda': 1.2839127068151834}
+2026-12-25 19:25:26,867 | INFO | XGB best_iteration=256 best_val_aucpr=0.7049
+2026-12-25 19:25:26,963 | INFO | Trial 4/10 | val_pr_auc=0.7053 | 5.4s | {'max_depth': 6, 'learning_rate': 0.0525969090859825, 'subsample': 0.6255269024416701, 'colsample_bytree': 0.9138155859962911, 'min_child_weight': 3, 'reg_lambda': 3.79455627333756}
+2026-12-25 19:25:37,942 | INFO | XGB best_iteration=615 best_val_aucpr=0.7084
+2026-12-25 19:25:38,044 | INFO | Trial 5/10 | val_pr_auc=0.7088 | 11.1s | {'max_depth': 4, 'learning_rate': 0.028899062787021118, 'subsample': 0.9882792097579614, 'colsample_bytree': 0.9465605606610988, 'min_child_weight': 7, 'reg_lambda': 8.829960131550665}
+2026-12-25 19:25:43,348 | INFO | XGB best_iteration=175 best_val_aucpr=0.7126
+2026-12-25 19:25:43,444 | INFO | Trial 6/10 | val_pr_auc=0.7130 | 5.4s | {'max_depth': 8, 'learning_rate': 0.04043312466600889, 'subsample': 0.6175215063148914, 'colsample_bytree': 0.577144746033774, 'min_child_weight': 2, 'reg_lambda': 5.100613113352812}
+2026-12-25 19:25:45,372 | INFO | XGB best_iteration=23 best_val_aucpr=0.7017
+2026-12-25 19:25:45,492 | INFO | Trial 7/10 | val_pr_auc=0.7021 | 2.0s | {'max_depth': 9, 'learning_rate': 0.18103504411002416, 'subsample': 0.7303301432552608, 'colsample_bytree': 0.6852298530174344, 'min_child_weight': 7, 'reg_lambda': 1.4924147346455259}
+2026-12-25 19:25:49,046 | INFO | XGB best_iteration=84 best_val_aucpr=0.7007
+2026-12-25 19:25:49,129 | INFO | Trial 8/10 | val_pr_auc=0.7011 | 3.6s | {'max_depth': 8, 'learning_rate': 0.014753598378130206, 'subsample': 0.7902819704903735, 'colsample_bytree': 0.6134546745254421, 'min_child_weight': 2, 'reg_lambda': 4.726449115765132}
+2026-12-25 19:25:52,528 | INFO | XGB best_iteration=101 best_val_aucpr=0.7043
+2026-12-25 19:25:52,613 | INFO | Trial 9/10 | val_pr_auc=0.7046 | 3.5s | {'max_depth': 9, 'learning_rate': 0.12091541057308201, 'subsample': 0.8801060408008996, 'colsample_bytree': 0.6561833206910206, 'min_child_weight': 4, 'reg_lambda': 12.040638108039639}
+2026-12-25 19:25:54,287 | INFO | XGB best_iteration=9 best_val_aucpr=0.6749
+2026-12-25 19:25:54,353 | INFO | Trial 10/10 | val_pr_auc=0.6741 | 1.7s | {'max_depth': 6, 'learning_rate': 0.0318949475817657, 'subsample': 0.7153312415720976, 'colsample_bytree': 0.8412477519874877, 'min_child_weight': 8, 'reg_lambda': 0.22355336377708948}
+2026-12-25 19:25:54,354 | INFO | Parameter terbaik: {'max_depth': 6, 'learning_rate': 0.09760714560739732, 'subsample': 0.9144257221107815, 'colsample_bytree': 0.5640568163377729, 'min_child_weight': 9, 'reg_lambda': 1.3364873262181098} (val_pr_auc=0.7207)
+2026-12-25 19:25:59,769 | INFO | XGB best_iteration=223 best_val_aucpr=0.7203
+2026-12-25 19:25:59,891 | INFO | Seed 42 | 5.4s | val: {'pr_auc': 0.7206618698658429, 'roc_auc': 0.8153155605587081, 'accuracy': 0.7196616419043488, 'precision': 0.5856486545613652, 'recall': 0.794833729216152, 'f1': 0.6743922408363774, 'brier': 0.16904407739639282, 'threshold': 0.22752484679222107}
+2026-12-25 19:26:01,774 | INFO | XGB best_iteration=28 best_val_aucpr=0.7111
+2026-12-25 19:26:01,867 | INFO | Seed 43 | 1.9s | val: {'pr_auc': 0.711271920287049, 'roc_auc': 0.8116690087873406, 'accuracy': 0.7097928641145212, 'precision': 0.5718140307181403, 'recall': 0.8179928741092637, 'f1': 0.673100415343269, 'brier': 0.17647859454154968, 'threshold': 0.25516295433044434}
+2026-12-25 19:26:04,552 | INFO | XGB best_iteration=83 best_val_aucpr=0.7124
+2026-12-25 19:26:04,662 | INFO | Seed 44 | 2.7s | val: {'pr_auc': 0.7128082828127014, 'roc_auc': 0.8160677708875365, 'accuracy': 0.7126125149116148, 'precision': 0.5738075657894737, 'recall': 0.8286817102137767, 'f1': 0.6780855199222546, 'brier': 0.17178325355052948, 'threshold': 0.22685062885284424}
+2026-12-25 19:26:04,710 | INFO | Selesai. PR-AUC validasi: 0.7149 +- 0.0041 (seed terbaik=42). Bundle: C:\prediction-hotel-cancelled\models\xgb_no_customer_type.joblib

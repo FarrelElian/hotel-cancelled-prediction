@@ -1,6 +1,8 @@
-*.py[codz]
 __pycache__/
-.mypy_cache/
+*.pyc
+.venv/
+.ipynb_checkpoints/
 .pytest_cache/
-.ruff_cache/
-.pdm-python
+# data mentah besar tidak di-commit; log, model, dan laporan SENGAJA di-commit
+data/raw/*.csv
+data/processed/*.csv

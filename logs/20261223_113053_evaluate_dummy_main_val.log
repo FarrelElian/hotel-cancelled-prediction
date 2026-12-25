@@ -1,0 +1,9 @@
+2026-12-23 11:30:53,598 | INFO | Log file: C:\prediction-hotel-cancelled\logs\20261223_113053_evaluate_dummy_main_val.log
+2026-12-23 11:30:53,912 | INFO | pr_auc     mean=0.3653 std=0.0000
+2026-12-23 11:30:53,913 | INFO | roc_auc    mean=0.5000 std=0.0000
+2026-12-23 11:30:53,913 | INFO | accuracy   mean=0.6347 std=0.0000
+2026-12-23 11:30:53,914 | INFO | precision  mean=0.0000 std=0.0000
+2026-12-23 11:30:53,914 | INFO | recall     mean=0.0000 std=0.0000
+2026-12-23 11:30:53,915 | INFO | f1         mean=0.0000 std=0.0000
+2026-12-23 11:30:53,915 | INFO | brier      mean=0.2319 std=0.0000
+2026-12-23 11:30:54,048 | INFO | Selesai. Ringkasan ditambahkan ke C:\prediction-hotel-cancelled\reports\metrics.csv

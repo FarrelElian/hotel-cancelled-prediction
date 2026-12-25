@@ -1,0 +1,10 @@
+2026-12-23 08:57:26,474 | INFO | Log file: C:\prediction-hotel-cancelled\logs\20261223_085726_preprocessing.log
+2026-12-23 08:57:26,703 | INFO | Data mentah: 119390 baris, 32 kolom
+2026-12-23 08:57:26,703 | INFO | Kolom yang tidak dipakai sebagai fitur: ['reservation_status', 'reservation_status_date', 'assigned_room_type', 'booking_changes', 'days_in_waiting_list', 'required_car_parking_spaces', 'country', 'arrival_date_year']
+2026-12-23 08:57:26,914 | INFO | Baris tanpa tamu: 180 | adr negatif atau > 1000: 2
+2026-12-23 08:57:27,256 | INFO | Baris duplikat (dicatat, TIDAK dihapus): 31980
+2026-12-23 08:57:27,257 | INFO | Cleaning: 119390 -> 119208 baris
+2026-12-23 08:57:28,222 | INFO | train |   78589 baris | 2015-07-01 sampai 2016-12-31 | tingkat pembatalan 0.3622
+2026-12-23 08:57:28,403 | INFO | val   |   18442 baris | 2017-01-01 sampai 2017-04-30 | tingkat pembatalan 0.3653
+2026-12-23 08:57:28,622 | INFO | test  |   22177 baris | 2017-05-01 sampai 2017-08-31 | tingkat pembatalan 0.4057
+2026-12-23 08:57:28,622 | INFO | Selesai. File ada di C:\prediction-hotel-cancelled\data\processed
