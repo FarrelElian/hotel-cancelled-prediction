@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 
 import pandas as pd
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 
 import ast, re
 from src.config import DATA_PROCESSED, FEATURE_SETS, LOGS_DIR, METRICS_CSV, MODEL_MODULES, MODELS_DIR
@@ -393,6 +393,35 @@ def api_tuning():
                     trials.append({"trial": int(hit.group(1)), "val_pr_auc": float(hit.group(3)), "seconds": float(hit.group(4)), "params": clean})
         out[label] = trials
     return jsonify(tuning=out)
+
+
+
+@app.get("/api/shap")
+def api_shap():
+    """Membaca tabel mean(|SHAP|) dari reports/shap_importance_*_main.csv."""
+    from src.config import REPORTS_DIR
+    out = {}
+    for m_id, label in [("fnn", "FNN"), ("tabnet", "TabNet"), ("xgb", "XGBoost")]:
+        csv_path = REPORTS_DIR / f"shap_importance_{m_id}_main.csv"
+        rows = []
+        if csv_path.exists():
+            df = pd.read_csv(csv_path)
+            for _, r in df.head(15).iterrows():
+                rows.append({"feature": str(r["feature"]), "mean_abs_shap": round(float(r["mean_abs_shap"]), 5)})
+        out[label] = rows
+    return jsonify(shap=out)
+
+
+@app.get("/api/shap-figure/<kind>/<model_id>")
+def api_shap_figure(kind: str, model_id: str):
+    """Menyajikan gambar plot SHAP (bar / summary) dari reports/figures/."""
+    from src.config import FIGURES_DIR
+    if kind not in {"bar", "summary"} or model_id not in {"fnn", "tabnet", "xgb"}:
+        return jsonify(error="Parameter gambar SHAP tidak valid."), 400
+    filename = f"shap_{kind}_{model_id}_main.png"
+    if not (FIGURES_DIR / filename).exists():
+        return jsonify(error="Gambar SHAP belum tersedia."), 404
+    return send_from_directory(FIGURES_DIR, filename)
 
 
 @app.get("/health")

@@ -325,6 +325,70 @@
     let tuneFilter = "ALL";
     const fmtParams = (obj) => Object.entries(obj || {}).map(([k, v]) => `${k}=${Array.isArray(v) ? "[" + v.join(",") + "]" : v}`).join(", ");
 
+
+    let shapData = { FNN: [], TabNet: [], XGBoost: [] };
+    let shapModel = "FNN";
+    let shapKind = "summary";
+    let shapChart = null;
+    const SHAP_ID = { FNN: "fnn", TabNet: "tabnet", XGBoost: "xgb" };
+
+    function renderShap() {
+      const rows = (shapData[shapModel] || []).slice(0, 15);
+      const top10 = rows.slice(0, 10);
+      if ($("#shap-table-model")) $("#shap-table-model").textContent = shapModel;
+      if ($("#shap-fig-model")) $("#shap-fig-model").textContent = shapModel;
+      if ($("#shap-tbody")) {
+        $("#shap-tbody").innerHTML = rows.length
+          ? rows.map((r, i) => `<tr><td class="tabular">${i + 1}</td><td><strong>${r.feature}</strong></td><td class="tabular">${Number(r.mean_abs_shap).toFixed(4).replace(".", ",")}</td></tr>`).join("")
+          : '<tr><td colspan="3" class="empty-state">Data SHAP belum tersedia.</td></tr>';
+      }
+      if ($("#shap-figure-img")) {
+        $("#shap-figure-img").src = `/api/shap-figure/${shapKind}/${SHAP_ID[shapModel]}`;
+      }
+      const c = $("#shap-chart");
+      if (c && typeof Chart !== "undefined" && top10.length) {
+        if (shapChart) shapChart.destroy();
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        shapChart = new Chart(c.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: top10.map((r) => r.feature),
+            datasets: [{
+              label: `Mean |SHAP| (${shapModel})`,
+              data: top10.map((r) => r.mean_abs_shap),
+              backgroundColor: COLORS[SHAP_ID[shapModel]] || "#1E5B4F",
+              borderRadius: 3,
+            }],
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { grid: { color: isDark ? "#2A3B4A" : "#E4E8E4" }, ticks: { color: isDark ? "#B9C6D0" : "#52606D" } },
+              y: { grid: { display: false }, ticks: { color: isDark ? "#E8EEF2" : "#172A3A", font: { weight: "600" } } },
+            },
+            plugins: { legend: { display: false } },
+          },
+        });
+      }
+    }
+
+    document.querySelectorAll("[data-shap-model]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        shapModel = btn.dataset.shapModel;
+        document.querySelectorAll("[data-shap-model]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderShap();
+      });
+    });
+    document.querySelectorAll("[data-shap-kind]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        shapKind = btn.dataset.shapKind;
+        document.querySelectorAll("[data-shap-kind]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderShap();
+      });
+    });
+
     function renderTuning() {
       const models = ["FNN", "TabNet", "XGBoost"];
       const cards = $("#tuning-summary-cards");
@@ -471,18 +535,20 @@
     }
 
     const switchAnTab = (tab) => {
-      ["models", "features", "tuning", "sandbox", "guide", "settings"].forEach((t) => {
+      ["models", "features", "tuning", "sandbox", "shap", "guide", "settings"].forEach((t) => {
         if ($("#an-panel-" + t)) $("#an-panel-" + t).classList.toggle("hidden", t !== tab);
         if ($("#an-tab-" + t)) $("#an-tab-" + t).classList.toggle("active", t === tab);
       });
       if (tab === "models") renderModelCharts();
       if (tab === "features") renderConfigChart();
       if (tab === "tuning") renderTuning();
+      if (tab === "shap") renderShap();
     };
     $("#an-tab-models").addEventListener("click", () => switchAnTab("models"));
     $("#an-tab-features").addEventListener("click", () => switchAnTab("features"));
     if ($("#an-tab-tuning")) $("#an-tab-tuning").addEventListener("click", () => switchAnTab("tuning"));
     if ($("#an-tab-sandbox")) $("#an-tab-sandbox").addEventListener("click", () => switchAnTab("sandbox"));
+    if ($("#an-tab-shap")) $("#an-tab-shap").addEventListener("click", () => switchAnTab("shap"));
     if ($("#an-tab-guide")) $("#an-tab-guide").addEventListener("click", () => switchAnTab("guide"));
     $("#an-tab-settings").addEventListener("click", () => switchAnTab("settings"));
 
@@ -727,7 +793,8 @@
     });
 
     (async () => {
-      const [mRes, sRes, tRes] = await Promise.all([fetch("/api/metrics"), fetch("/api/settings"), fetch("/api/tuning")]);
+      const [mRes, sRes, tRes, shRes] = await Promise.all([fetch("/api/metrics"), fetch("/api/settings"), fetch("/api/tuning"), fetch("/api/shap")]);
+      if (shRes.ok) shapData = (await shRes.json()).shap || shapData;
       if (tRes.ok) tuningData = (await tRes.json()).tuning || tuningData;
       if (mRes.ok) metricsData = await mRes.json();
       if (sRes.ok) {

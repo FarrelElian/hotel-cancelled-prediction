@@ -7,6 +7,7 @@
     <button type="button" class="tab-btn" id="an-tab-features" role="tab" aria-selected="false">Perbandingan Fitur</button>
     <button type="button" class="tab-btn" id="an-tab-tuning" role="tab" aria-selected="false">Arsitektur &amp; Tuning</button>
     <button type="button" class="tab-btn" id="an-tab-sandbox" role="tab" aria-selected="false">Uji Coba Prediksi</button>
+    <button type="button" class="tab-btn" id="an-tab-shap" role="tab" aria-selected="false">Hasil XAI SHAP</button>
     <button type="button" class="tab-btn" id="an-tab-guide" role="tab" aria-selected="false">Panduan Kolom</button>
     <button type="button" class="tab-btn" id="an-tab-settings" role="tab" aria-selected="false">Pengaturan Model</button>
   </div>
@@ -18,7 +19,7 @@
     <div class="card-header">
       <div>
         <div class="card-title">Perbandingan Model (Set Fitur: <code>main</code>)</div>
-        <div class="card-subtitle">Rata-rata seed dari <code>reports/metrics.csv</code>. Nilai terbaik tiap kolom disorot (Brier: makin kecil makin baik).</div>
+        <div class="card-subtitle">Nilai terbaik tiap kolom disorot (Brier: makin kecil makin baik).</div>
       </div>
       <div class="split-toggle" role="tablist">
         <button type="button" class="split-btn active" id="split-val-btn">Validation (val)</button>
@@ -129,7 +130,6 @@
     <div class="card-header">
       <div>
         <div class="card-title">Grafik 10 Trial Random Search (<code>val_pr_auc</code>)</div>
-        <div class="card-subtitle">Dibaca otomatis dari log terbaru di folder <code>logs/</code> (<code>*_train_*_main.log</code>).</div>
       </div>
     </div>
     <div class="card-body"><div class="chart-box" style="height:290px;"><canvas id="tuning-chart"></canvas></div></div>
@@ -162,7 +162,7 @@
     <div class="card-header">
       <div>
         <div class="card-title">Uji Coba Prediksi Reservasi</div>
-        <div class="card-subtitle">Bandingkan 1, 2, atau 3 model langsung via <code>/api/predict</code> dan <code>/api/explain</code>.</div>
+        <div class="card-subtitle">Bandingkan prediksi 1, 2, atau 3 model sekaligus.</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn btn-secondary btn-sm" id="btn-tpl-high">Template: Risiko Batal Besar</button>
@@ -201,6 +201,60 @@
   </div>
   <div id="sb-consensus" class="note-box hidden"></div>
   <div id="sb-results-grid" class="compare-cards-grid"></div>
+</section>
+
+<!-- Tab: Hasil XAI SHAP -->
+<section id="an-panel-shap" class="hidden stack-gap">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Kontribusi Fitur Global (Mean |SHAP|)</div>
+        <div class="card-subtitle">10 fitur paling berpengaruh pada keputusan model.</div>
+      </div>
+      <div class="split-toggle" role="tablist" aria-label="Pilih model SHAP">
+        <button type="button" class="split-btn active" data-shap-model="FNN">FNN</button>
+        <button type="button" class="split-btn" data-shap-model="TabNet">TabNet</button>
+        <button type="button" class="split-btn" data-shap-model="XGBoost">XGBoost</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-box" style="height: 320px;">
+        <canvas id="shap-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Peringkat Fitur (<span id="shap-table-model">FNN</span>)</div>
+          <div class="card-subtitle">15 fitur teratas berdasarkan rata-rata nilai absolut SHAP.</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Nama Fitur</th><th>Mean |SHAP|</th></tr></thead>
+          <tbody id="shap-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Plot SHAP (<span id="shap-fig-model">FNN</span>)</div>
+        </div>
+        <div class="split-toggle">
+          <button type="button" class="split-btn active" data-shap-kind="summary">Summary</button>
+          <button type="button" class="split-btn" data-shap-kind="bar">Bar</button>
+        </div>
+      </div>
+      <div class="card-body" style="text-align:center;">
+        <img id="shap-figure-img" src="/api/shap-figure/summary/fnn" alt="Plot SHAP" style="max-width:100%;height:auto;border-radius:4px;border:1px solid var(--border);" />
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Tab: Panduan Kolom -->
@@ -275,7 +329,7 @@
     <div class="card-header">
       <div>
         <div class="card-title">Pengaturan Model Aktif &amp; Batas Level Risiko</div>
-        <div class="card-subtitle">Disimpan ke <code>data/processed/app_settings.json</code> dan langsung berlaku di Mode Operator.</div>
+        <div class="card-subtitle">Perubahan langsung berlaku di Mode Operator.</div>
       </div>
     </div>
     <div class="card-body">
