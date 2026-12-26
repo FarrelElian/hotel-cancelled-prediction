@@ -219,3 +219,22 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .field-hint { font-size: 12px; color: var(--ink-muted); line-height: 1.35; }
 .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 900px) { .guide-grid { grid-template-columns: 1fr; } }
+
+/* Sembunyikan scrollbar di semua browser namun tetap bisa di-scroll */
+html,
+body,
+.tab-list,
+.table-wrap,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.tab-list::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
