@@ -1,21 +1,303 @@
 {% extends "base.html" %}
-{% block title %}Perbandingan model{% endblock %}
+{% block title %}Mode Analis · Prediksi Pembatalan Reservasi Hotel{% endblock %}
 {% block content %}
-<main class="page">
-  <h1>Perbandingan model</h1>
-  <p class="lede">Rata-rata dan simpangan baku dari beberapa seed. PR-AUC adalah metrik utama; Brier makin kecil makin baik.</p>
-  {% if note %}<p class="notice">{{ note }}</p>{% endif %}
-  {% if rows %}
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Split</th><th>Fitur</th><th>Model</th><th>PR-AUC</th><th>F1</th><th>Recall</th><th>Precision</th><th>Accuracy</th><th>Brier</th></tr></thead>
-      <tbody>
-      {% for r in rows %}
-        <tr><td>{{ r.split }}</td><td>{{ r.features }}</td><td>{{ r.model }}</td><td>{{ r.pr_auc }}</td><td>{{ r.f1 }}</td><td>{{ r.recall }}</td><td>{{ r.precision }}</td><td>{{ r.accuracy }}</td><td>{{ r.brier }}</td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
+<div class="subnav">
+  <div class="tab-list" role="tablist">
+    <button type="button" class="tab-btn active" id="an-tab-models" role="tab" aria-selected="true">Perbandingan Model</button>
+    <button type="button" class="tab-btn" id="an-tab-features" role="tab" aria-selected="false">Perbandingan Fitur</button>
+    <button type="button" class="tab-btn" id="an-tab-tuning" role="tab" aria-selected="false">Arsitektur &amp; Tuning</button>
+    <button type="button" class="tab-btn" id="an-tab-sandbox" role="tab" aria-selected="false">Uji Coba Prediksi</button>
+    <button type="button" class="tab-btn" id="an-tab-guide" role="tab" aria-selected="false">Panduan Kolom</button>
+    <button type="button" class="tab-btn" id="an-tab-settings" role="tab" aria-selected="false">Pengaturan Model</button>
   </div>
-  {% endif %}
-</main>
+</div>
+
+<!-- Tab 1: Perbandingan Model -->
+<section id="an-panel-models" class="stack-gap">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Perbandingan Model (Set Fitur: <code>main</code>)</div>
+        <div class="card-subtitle">Rata-rata seed dari <code>reports/metrics.csv</code>. Nilai terbaik tiap kolom disorot (Brier: makin kecil makin baik).</div>
+      </div>
+      <div class="split-toggle" role="tablist">
+        <button type="button" class="split-btn active" id="split-val-btn">Validation (val)</button>
+        <button type="button" class="split-btn" id="split-test-btn">Test (test)</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>PR-AUC &uarr;</th>
+            <th>F1 &uarr;</th>
+            <th>Recall &uarr;</th>
+            <th>Precision &uarr;</th>
+            <th>Accuracy &uarr;</th>
+            <th>Brier &darr;</th>
+          </tr>
+        </thead>
+        <tbody id="model-comparison-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Grafik Metrik Klasifikasi</div>
+          <div class="card-subtitle" id="chart-model-subtitle">Split Validation (val) &mdash; makin tinggi makin baik.</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-box">
+          <canvas id="metrics-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Grafik Kalibrasi (Brier Score)</div>
+          <div class="card-subtitle" id="chart-brier-subtitle">Split Validation (val) &mdash; makin rendah makin akurat.</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-box">
+          <canvas id="brier-chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tab 2: Perbandingan Fitur & Konfigurasi -->
+<section id="an-panel-features" class="hidden stack-gap">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Grafik Perbandingan Tiap Konfigurasi Fitur</div>
+        <div class="card-subtitle">Membandingkan seluruh eksperimen fitur pada split Validation (<code>val</code>) untuk ketiga model sekaligus.</div>
+      </div>
+      <div class="split-toggle" role="tablist" aria-label="Pilih metrik grafik konfigurasi">
+        <button type="button" class="split-btn active" data-cfg-metric="pr_auc">PR-AUC</button>
+        <button type="button" class="split-btn" data-cfg-metric="f1">F1</button>
+        <button type="button" class="split-btn" data-cfg-metric="brier">Brier</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-box" style="height: 300px;">
+        <canvas id="config-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Rincian Set Fitur (Model Aktif: <span id="feat-active-model">{{ settings.active_model|upper }}</span>)</div>
+        <div class="card-subtitle">Tabel ini menampilkan metrik model aktif di setiap konfigurasi fitur (split <code>val</code>).</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Set Fitur</th>
+            <th>Jumlah Fitur</th>
+            <th>Penjelasan Singkat Isi Set Fitur</th>
+            <th>PR-AUC &uarr;</th>
+            <th>F1 &uarr;</th>
+            <th>Brier &darr;</th>
+            <th>Catatan</th>
+          </tr>
+        </thead>
+        <tbody id="feature-comparison-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- Tab: Arsitektur & Tuning -->
+<section id="an-panel-tuning" class="hidden stack-gap">
+  <div class="summary-strip" id="tuning-summary-cards"></div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Grafik 10 Trial Random Search (<code>val_pr_auc</code>)</div>
+        <div class="card-subtitle">Dibaca otomatis dari log terbaru di folder <code>logs/</code> (<code>*_train_*_main.log</code>).</div>
+      </div>
+    </div>
+    <div class="card-body"><div class="chart-box" style="height:290px;"><canvas id="tuning-chart"></canvas></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Rincian Tiap Trial Arsitektur &amp; Hyperparameter</div>
+        <div class="card-subtitle">Trial pemenang tiap model disorot.</div>
+      </div>
+      <div class="split-toggle">
+        <button type="button" class="split-btn active" data-tune-filter="ALL">Semua</button>
+        <button type="button" class="split-btn" data-tune-filter="FNN">FNN</button>
+        <button type="button" class="split-btn" data-tune-filter="TabNet">TabNet</button>
+        <button type="button" class="split-btn" data-tune-filter="XGBoost">XGBoost</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Trial</th><th>PR-AUC (Val)</th><th>Durasi</th><th>Arsitektur / Hyperparameter</th></tr></thead>
+        <tbody id="tuning-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Tab: Uji Coba Prediksi (1, 2, atau 3 model) -->
+<section id="an-panel-sandbox" class="hidden stack-gap">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Uji Coba Prediksi Reservasi</div>
+        <div class="card-subtitle">Bandingkan 1, 2, atau 3 model langsung via <code>/api/predict</code> dan <code>/api/explain</code>.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-tpl-high">Template: Risiko Batal Besar</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-tpl-low">Template: Risiko Kecil</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Pilih model (1, 2, atau 3 sekaligus)</div>
+      <div class="sandbox-models" style="margin-bottom:14px;">
+        <label class="model-check"><input type="checkbox" class="sb-model-cb" value="fnn" checked> FNN</label>
+        <label class="model-check"><input type="checkbox" class="sb-model-cb" value="tabnet" checked> TabNet</label>
+        <label class="model-check"><input type="checkbox" class="sb-model-cb" value="xgb" checked> XGBoost</label>
+      </div>
+      <div class="form-section-grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
+        <div class="field"><label for="sb-arrival">Tanggal datang</label><input type="date" id="sb-arrival" class="control"></div>
+        <div class="field"><label for="sb-lead-time">Jarak pemesanan (hari)</label><input type="number" id="sb-lead-time" class="control tabular" min="0" max="700" value="165"></div>
+        <div class="field"><label for="sb-hotel">Tipe hotel</label><select id="sb-hotel" class="control"><option value="City Hotel">City Hotel</option><option value="Resort Hotel">Resort Hotel</option></select></div>
+        <div class="field"><label for="sb-room">Tipe kamar</label><select id="sb-room" class="control"><option value="A">A</option><option value="D">D</option><option value="E">E</option></select></div>
+        <div class="field"><label for="sb-meal">Paket makan</label><select id="sb-meal" class="control"><option value="BB">BB</option><option value="HB">HB</option><option value="SC">SC</option></select></div>
+        <div class="field"><label for="sb-week">Malam hari kerja</label><input type="number" id="sb-week" class="control tabular" min="0" max="30" value="4"></div>
+        <div class="field"><label for="sb-weekend">Malam akhir pekan</label><input type="number" id="sb-weekend" class="control tabular" min="0" max="14" value="2"></div>
+        <div class="field"><label for="sb-adults">Dewasa</label><input type="number" id="sb-adults" class="control tabular" min="1" max="10" value="2"></div>
+        <div class="field"><label for="sb-special">Permintaan khusus</label><input type="number" id="sb-special" class="control tabular" min="0" max="5" value="0"></div>
+        <div class="field"><label for="sb-segment">Segmen pasar</label><select id="sb-segment" class="control"><option value="Online TA">Online TA</option><option value="Groups">Groups</option><option value="Offline TA/TO">Offline TA/TO</option><option value="Direct">Direct</option><option value="Corporate">Corporate</option></select></div>
+        <div class="field"><label for="sb-channel">Kanal distribusi</label><select id="sb-channel" class="control"><option value="TA/TO">TA/TO</option><option value="Direct">Direct</option><option value="Corporate">Corporate</option></select></div>
+        <div class="field"><label for="sb-ctype">Tipe pelanggan</label><select id="sb-ctype" class="control"><option value="Transient">Transient</option><option value="Transient-Party">Transient-Party</option><option value="Contract">Contract</option><option value="Group">Group</option></select></div>
+        <div class="field"><label for="sb-repeat">Tamu berulang</label><select id="sb-repeat" class="control"><option value="0">Tidak (baru)</option><option value="1">Ya (lama)</option></select></div>
+        <div class="field"><label for="sb-prev-cancel">Pembatalan sebelumnya</label><input type="number" id="sb-prev-cancel" class="control tabular" min="0" max="20" value="2"></div>
+        <div class="field"><label for="sb-prev-ok">Booking sukses sebelumnya</label><input type="number" id="sb-prev-ok" class="control tabular" min="0" max="30" value="0"></div>
+      </div>
+      <div style="margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btn-run-sandbox">Jalankan Uji Coba</button>
+        <span class="card-subtitle" id="sb-error" style="color:var(--risk-high);"></span>
+      </div>
+    </div>
+  </div>
+  <div id="sb-consensus" class="note-box hidden"></div>
+  <div id="sb-results-grid" class="compare-cards-grid"></div>
+</section>
+
+<!-- Tab: Panduan Kolom -->
+<section id="an-panel-guide" class="hidden stack-gap">
+  <div class="guide-grid">
+    <div class="card">
+      <div class="card-header"><div><div class="card-title">Jenis Hotel</div><div class="card-subtitle">Perbedaan karakter tamu &amp; pola pembatalan.</div></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Pilihan</th><th>Arti Singkat</th><th>Pengaruh Risiko</th></tr></thead>
+        <tbody>
+          <tr><td><strong>City Hotel</strong></td><td>Hotel di pusat kota; mayoritas perjalanan bisnis atau singgah singkat.</td><td><span class="badge badge-med">Lebih tinggi</span></td></tr>
+          <tr><td><strong>Resort Hotel</strong></td><td>Hotel wisata/liburan yang umumnya direncanakan lebih matang.</td><td><span class="badge badge-low">Lebih rendah</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><div class="card-title">Tipe Tamu (<code>customer_type</code>)</div><div class="card-subtitle">Peringkat #2 fitur paling berpengaruh di SHAP.</div></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Pilihan</th><th>Arti Singkat</th><th>Pengaruh Risiko</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Transient</strong></td><td>Tamu individu atau keluarga mandiri tanpa ikatan grup/kontrak.</td><td><span class="badge badge-high">Lebih tinggi</span></td></tr>
+          <tr><td><strong>Transient-Party</strong></td><td>Tamu individu yang terhubung dengan reservasi lain.</td><td><span class="badge badge-med">Sedang</span></td></tr>
+          <tr><td><strong>Contract</strong></td><td>Reservasi berbasis kontrak resmi/perusahaan.</td><td><span class="badge badge-low">Rendah</span></td></tr>
+          <tr><td><strong>Group</strong></td><td>Reservasi rombongan besar (event, tur, seminar).</td><td><span class="badge badge-low">Relatif rendah</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><div class="card-title">Segmen Pasar (<code>market_segment</code>)</div><div class="card-subtitle">Sumber asal pemesanan tamu.</div></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Pilihan</th><th>Arti Singkat</th><th>Pengaruh Risiko</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Online TA</strong></td><td>Agen perjalanan daring (mis. Traveloka, Booking.com).</td><td><span class="badge badge-high">Tinggi</span></td></tr>
+          <tr><td><strong>Groups</strong></td><td>Pemesanan grup/rombongan melalui panitia atau agensi.</td><td><span class="badge badge-high">Tinggi</span></td></tr>
+          <tr><td><strong>Offline TA/TO</strong></td><td>Agen perjalanan fisik atau operator tur.</td><td><span class="badge badge-med">Sedang</span></td></tr>
+          <tr><td><strong>Direct</strong></td><td>Langsung melalui situs resmi, telepon, atau walk-in hotel.</td><td><span class="badge badge-low">Rendah</span></td></tr>
+          <tr><td><strong>Corporate</strong></td><td>Kunjungan dinas perusahaan rekanan.</td><td><span class="badge badge-low">Rendah</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><div class="card-title">Saluran Distribusi (<code>distribution_channel</code>)</div><div class="card-subtitle">Jalur teknis masuknya reservasi ke sistem hotel.</div></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Pilihan</th><th>Arti Singkat</th><th>Pengaruh Risiko</th></tr></thead>
+        <tbody>
+          <tr><td><strong>TA/TO</strong></td><td>Masuk lewat Travel Agent / Tour Operator.</td><td><span class="badge badge-med">Lebih tinggi</span></td></tr>
+          <tr><td><strong>Direct</strong></td><td>Dipesan langsung ke sistem reservasi hotel tanpa perantara.</td><td><span class="badge badge-low">Rendah</span></td></tr>
+          <tr><td><strong>Corporate</strong></td><td>Melalui portal atau kontrak korporat.</td><td><span class="badge badge-low">Rendah</span></td></tr>
+          <tr><td><strong>GDS</strong></td><td>Global Distribution System (sistem agen tiket/hotel global).</td><td><span class="badge badge-med">Sedang</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><div class="card-title">Paket Makan &amp; Kolom Riwayat</div><div class="card-subtitle">Indikator perilaku tambahan.</div></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Kolom</th><th>Arti Singkat</th><th>Pengaruh Risiko</th></tr></thead>
+        <tbody>
+          <tr><td><strong>BB / HB / FB / SC</strong></td><td>BB: sarapan; HB: 2x makan; FB: 3x makan; SC: tanpa makan.</td><td><span class="badge badge-status">Pengaruh kecil</span></td></tr>
+          <tr><td><strong>Permintaan khusus</strong></td><td>Jumlah request tamu &mdash; <em>peringkat #1 SHAP</em>.</td><td><span class="badge badge-low">Makin banyak &rarr; makin rendah</span></td></tr>
+          <tr><td><strong>Jarak pemesanan</strong></td><td>Selisih hari tanggal pesan ke datang (<code>lead_time</code>).</td><td><span class="badge badge-high">Makin lama &rarr; makin tinggi</span></td></tr>
+          <tr><td><strong>Pembatalan sebelumnya</strong></td><td>Histori batal tamu di hotel ini.</td><td><span class="badge badge-high">Makin sering &rarr; makin tinggi</span></td></tr>
+          <tr><td><strong>Tamu berulang &amp; sukses</strong></td><td>Pernah menginap tanpa batal sebelumnya.</td><td><span class="badge badge-low">Menurunkan risiko</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tab 3: Pengaturan Model -->
+<section id="an-panel-settings" class="hidden">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Pengaturan Model Aktif &amp; Batas Level Risiko</div>
+        <div class="card-subtitle">Disimpan ke <code>data/processed/app_settings.json</code> dan langsung berlaku di Mode Operator.</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">1. Pilih model aktif</div>
+      <div class="settings-grid" id="model-selector-grid"></div>
+      <div class="section-label" style="margin-top:18px;">2. Batas level risiko (%)</div>
+      <div class="threshold-inputs">
+        <div class="field"><label for="input-th-med">Batas bawah Sedang (Rendah &lt; nilai ini)</label><input type="number" id="input-th-med" class="control tabular" min="5" max="85" step="0.1"></div>
+        <div class="field"><label for="input-th-high">Batas bawah Tinggi (Tinggi &ge; nilai ini)</label><input type="number" id="input-th-high" class="control tabular" min="15" max="98" step="0.1"></div>
+      </div>
+      <div class="threshold-bar" style="height:14px;margin-top:16px;">
+        <div class="tb-seg-low" id="set-tb-low"></div>
+        <div class="tb-seg-med" id="set-tb-med"></div>
+        <div class="tb-seg-high" id="set-tb-high"></div>
+      </div>
+      <div id="settings-error" class="error-msg hidden"></div>
+      <div style="margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btn-apply-settings">Terapkan</button>
+        <button type="button" class="btn btn-secondary" id="btn-reset-preset">Default model ini</button>
+        <span class="card-subtitle" id="settings-status-text"></span>
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock %}

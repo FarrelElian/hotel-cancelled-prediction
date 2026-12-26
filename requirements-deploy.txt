@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+pandas
+numpy
+scikit-learn
+xgboost
+torch
+pytorch-tabnet
+shap
+matplotlib
+joblib
+flask
+gunicorn

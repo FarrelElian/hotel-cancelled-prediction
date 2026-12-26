@@ -1,74 +1,241 @@
 {% extends "base.html" %}
+{% block title %}Mode Operator · Prediksi Pembatalan Reservasi Hotel{% endblock %}
 {% block content %}
-<main class="layout">
-  <form id="form" class="form" novalidate>
-    <p class="lede">Masukkan data reservasi yang tercatat paling lambat sehari sebelum kedatangan. Model memperkirakan peluang tamu membatalkan.</p>
-    <div class="samples">
-      <button type="button" class="ghost" data-sample="early">Isi contoh: pesan jauh hari</button>
-      <button type="button" class="ghost" data-sample="late">Isi contoh: pesan mendadak</button>
+<div class="subnav">
+  <div class="tab-list" role="tablist">
+    <button type="button" class="tab-btn active" id="op-tab-list" role="tab" aria-selected="true">Daftar Reservasi</button>
+    <button type="button" class="tab-btn" id="op-tab-new" role="tab" aria-selected="false">Cek Reservasi Baru</button>
+  </div>
+</div>
+
+<!-- Daftar Reservasi -->
+<section id="op-panel-list">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Total reservasi</span>
+      <span class="kpi-value tabular" id="kpi-total">0</span>
+      <span class="kpi-meta" id="kpi-total-meta">Sesuai filter aktif</span>
     </div>
-
-    <fieldset>
-      <legend>Menginap</legend>
-      <label>Tipe hotel <select name="hotel"></select></label>
-      <label>Tanggal kedatangan <input type="date" name="arrival_date" required></label>
-      <label>Jarak pemesanan ke kedatangan (hari) <input type="number" name="lead_time" min="0" max="800" value="30"></label>
-      <label>Malam akhir pekan <input type="number" name="stays_in_weekend_nights" min="0" max="30" value="1"></label>
-      <label>Malam hari kerja <input type="number" name="stays_in_week_nights" min="0" max="50" value="2"></label>
-      <label>Tipe kamar dipesan <select name="reserved_room_type"></select></label>
-      <label>Paket makan <select name="meal"></select></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Tamu</legend>
-      <label>Dewasa <input type="number" name="adults" min="0" max="10" value="2"></label>
-      <label>Anak <input type="number" name="children" min="0" max="10" value="0"></label>
-      <label>Bayi <input type="number" name="babies" min="0" max="5" value="0"></label>
-      <label>Tipe pelanggan <select name="customer_type"></select></label>
-      <label>Permintaan khusus <input type="number" name="total_of_special_requests" min="0" max="5" value="0"></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Asal pemesanan</legend>
-      <label>Segmen pasar <select name="market_segment"></select></label>
-      <label>Kanal distribusi <select name="distribution_channel"></select></label>
-      <label>Agen <select name="agent"></select></label>
-      <label>Perusahaan <select name="company"></select></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Riwayat tamu</legend>
-      <label class="check"><input type="checkbox" name="is_repeated_guest"> Tamu berulang</label>
-      <label>Pembatalan sebelumnya <input type="number" name="previous_cancellations" min="0" max="30" value="0"></label>
-      <label>Booking sebelumnya yang tidak batal <input type="number" name="previous_bookings_not_canceled" min="0" max="80" value="0"></label>
-    </fieldset>
-
-    <button type="submit" class="primary" id="submit">Hitung risiko</button>
-  </form>
-
-  <aside class="result" aria-live="polite">
-    <div class="model-row">
-      <label>Model <select id="model"></select></label>
+    <div class="kpi-card">
+      <span class="kpi-label">Risiko tinggi</span>
+      <span class="kpi-value high tabular" id="kpi-high">0</span>
+      <span class="kpi-meta" id="kpi-high-meta">Skor &ge; {{ "%.1f"|format(settings.thresholds.high)|replace(".", ",") }}%</span>
     </div>
-    <div id="error" class="error" role="alert" hidden></div>
-    <div id="empty" class="empty">
-      <p>Isi formulir, lalu pilih <strong>Hitung risiko</strong>. Hasilnya muncul di sini.</p>
+    <div class="kpi-card">
+      <span class="kpi-label">Belum ditindaklanjuti</span>
+      <span class="kpi-value accent tabular" id="kpi-pending">0</span>
+      <span class="kpi-meta">Perlu konfirmasi staf reservasi</span>
     </div>
-    <div id="output" hidden>
-      <p class="level" id="level"></p>
-      <p class="prob"><span id="prob">0</span><small>%</small></p>
-      <div class="ruler" aria-hidden="true">
-        <div class="fill" id="fill"></div>
-        <div class="tick" id="tick"></div>
+  </div>
+
+  <div class="operator-grid">
+    <div class="card">
+      <div class="filter-bar">
+        <div class="field">
+          <label for="filter-risk">Level risiko</label>
+          <select id="filter-risk" class="control">
+            <option value="ALL">Semua level</option>
+            <option value="HIGH">Tinggi</option>
+            <option value="MED">Sedang</option>
+            <option value="LOW">Rendah</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-date-from">Dari tanggal datang</label>
+          <input type="date" id="filter-date-from" class="control">
+        </div>
+        <div class="field">
+          <label for="filter-date-to">Sampai tanggal datang</label>
+          <input type="date" id="filter-date-to" class="control">
+        </div>
+        <div class="field grow">
+          <label for="filter-search">Cari ID / tamu</label>
+          <input type="text" id="filter-search" class="control" placeholder="Mis. RSV-1042">
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-filters">Reset</button>
       </div>
-      <p class="ruler-note" id="ruler-note"></p>
-
-      <h2>Faktor yang memengaruhi hasil</h2>
-      <p class="muted" id="drivers-status">Menghitung penjelasan…</p>
-      <ul class="drivers" id="drivers"></ul>
-      <p class="muted small">Penjelasan ini menggambarkan cara model menghitung, bukan penyebab tamu membatalkan.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Booking</th>
+              <th>Nama Tamu</th>
+              <th>Tanggal Datang</th>
+              <th>Lama Inap</th>
+              <th>Segmen Pasar</th>
+              <th>Risiko &darr;</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody"></tbody>
+        </table>
+      </div>
     </div>
-  </aside>
-</main>
-<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <aside class="card detail-panel" aria-label="Detail Reservasi">
+      <div class="card-header">
+        <div>
+          <div class="card-title" id="detail-guest-name">Pilih reservasi</div>
+          <div class="card-subtitle tabular" id="detail-booking-sub">&mdash;</div>
+        </div>
+        <span class="badge badge-status" id="detail-status-badge">&mdash;</span>
+      </div>
+      <div id="detail-content">
+        <div class="detail-score-box">
+          <div class="detail-score-top">
+            <div>
+              <div class="meta-k">Probabilitas pembatalan</div>
+              <div class="detail-pct tabular" id="detail-pct">0,0%</div>
+            </div>
+            <span class="badge" id="detail-risk-badge">&mdash;</span>
+          </div>
+          <div class="threshold-bar" aria-hidden="true">
+            <div class="tb-seg-low" id="detail-tb-low"></div>
+            <div class="tb-seg-med" id="detail-tb-med"></div>
+            <div class="tb-seg-high" id="detail-tb-high"></div>
+            <div class="tb-marker" id="detail-tb-marker"></div>
+          </div>
+          <div class="tb-labels tabular">
+            <span>0%</span>
+            <span id="detail-tb-lbl-med">36,1%</span>
+            <span id="detail-tb-lbl-high">60,0%</span>
+            <span>100%</span>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="section-label">Tiga faktor utama</div>
+          <ul class="factor-list" id="detail-factors"></ul>
+        </div>
+        <div class="detail-section">
+          <div class="section-label">Saran tindakan</div>
+          <div class="action-box" id="detail-action-box">
+            <div class="action-title" id="detail-action-title">&mdash;</div>
+            <div class="action-desc" id="detail-action-desc">&mdash;</div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="section-label">Catat tindak lanjut</div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="detail-followup-select">Status</label>
+            <select id="detail-followup-select" class="control">
+              <option value="Belum ditindaklanjuti">Belum ditindaklanjuti</option>
+              <option value="Sudah dihubungi">Sudah dihubungi</option>
+              <option value="Pengingat dikirim">Pengingat dikirim</option>
+              <option value="Deposit diminta">Deposit diminta</option>
+              <option value="Terkonfirmasi hadir">Terkonfirmasi hadir</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label for="detail-followup-note">Catatan singkat</label>
+            <input type="text" id="detail-followup-note" class="control" placeholder="Mis. Tamu janji transfer deposit">
+          </div>
+          <button type="button" class="btn btn-primary full" id="btn-save-followup">Simpan tindak lanjut</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Cek Reservasi Baru -->
+<section id="op-panel-new" class="hidden">
+  <div class="form-layout">
+    <form class="card" id="new-booking-form" novalidate>
+      <div class="card-header">
+        <div>
+          <div class="card-title">Cek Reservasi Baru</div>
+          <div class="card-subtitle">Terhubung ke <code>POST /api/predict</code> dan <code>POST /api/explain</code> model aktif.</div>
+        </div>
+      </div>
+      <div class="form-group-block">
+        <div class="form-group-title">
+          <span>Menginap</span>
+          <span class="lead-time-pill tabular" id="lead-time-display">Jarak pemesanan: 30 hari</span>
+        </div>
+        <div class="form-section-grid">
+          <div class="field"><label for="nb-booking-date">Tanggal pemesanan</label><input type="date" id="nb-booking-date" class="control" required></div>
+          <div class="field"><label for="nb-arrival-date">Tanggal kedatangan</label><input type="date" id="nb-arrival-date" name="arrival_date" class="control" required></div>
+          <div class="field"><label for="nb-hotel">Tipe hotel</label><select id="nb-hotel" name="hotel" class="control"></select></div>
+          <div class="field"><label for="nb-room">Tipe kamar dipesan</label><select id="nb-room" name="reserved_room_type" class="control"></select></div>
+          <div class="field"><label for="nb-week-nights">Malam hari kerja</label><input type="number" id="nb-week-nights" name="stays_in_week_nights" class="control tabular" min="0" max="50" value="2"></div>
+          <div class="field"><label for="nb-weekend-nights">Malam akhir pekan</label><input type="number" id="nb-weekend-nights" name="stays_in_weekend_nights" class="control tabular" min="0" max="30" value="1"></div>
+          <div class="field"><label for="nb-meal">Paket makan</label><select id="nb-meal" name="meal" class="control"></select></div>
+        </div>
+      </div>
+      <div class="form-group-block">
+        <div class="form-group-title"><span>Tamu</span></div>
+        <div class="form-section-grid">
+          <div class="field span-2"><label for="nb-guest-name">Nama tamu (opsional, untuk disimpan ke daftar)</label><input type="text" id="nb-guest-name" class="control" placeholder="Contoh: Nadia Kusuma"></div>
+          <div class="field"><label for="nb-adults">Dewasa</label><input type="number" id="nb-adults" name="adults" class="control tabular" min="0" max="10" value="2"></div>
+          <div class="field"><label for="nb-children">Anak</label><input type="number" id="nb-children" name="children" class="control tabular" min="0" max="10" value="0"></div>
+          <div class="field"><label for="nb-babies">Bayi</label><input type="number" id="nb-babies" name="babies" class="control tabular" min="0" max="5" value="0"></div>
+          <div class="field"><label for="nb-customer-type">Tipe pelanggan</label><select id="nb-customer-type" name="customer_type" class="control"></select></div>
+          <div class="field"><label for="nb-special-requests">Permintaan khusus</label><input type="number" id="nb-special-requests" name="total_of_special_requests" class="control tabular" min="0" max="5" value="0"></div>
+        </div>
+      </div>
+      <div class="form-group-block">
+        <div class="form-group-title"><span>Asal pemesanan</span></div>
+        <div class="form-section-grid">
+          <div class="field"><label for="nb-market-segment">Segmen pasar</label><select id="nb-market-segment" name="market_segment" class="control"></select></div>
+          <div class="field"><label for="nb-dist-channel">Kanal distribusi</label><select id="nb-dist-channel" name="distribution_channel" class="control"></select></div>
+          <div class="field"><label for="nb-agent">Agen</label><select id="nb-agent" name="agent" class="control"></select></div>
+          <div class="field"><label for="nb-company">Perusahaan</label><select id="nb-company" name="company" class="control"></select></div>
+        </div>
+      </div>
+      <div class="form-group-block">
+        <div class="form-group-title"><span>Riwayat tamu</span></div>
+        <div class="form-section-grid">
+          <div class="field"><label for="nb-repeated">Tamu berulang</label><select id="nb-repeated" name="is_repeated_guest" class="control"><option value="0">Tidak (tamu baru)</option><option value="1">Ya (tamu lama)</option></select></div>
+          <div class="field"><label for="nb-prev-cancel">Pembatalan sebelumnya</label><input type="number" id="nb-prev-cancel" name="previous_cancellations" class="control tabular" min="0" max="30" value="0"></div>
+          <div class="field"><label for="nb-prev-not-cancel">Booking sebelumnya tidak batal</label><input type="number" id="nb-prev-not-cancel" name="previous_bookings_not_canceled" class="control tabular" min="0" max="80" value="0"></div>
+        </div>
+      </div>
+      <div class="form-footer">
+        <span class="card-subtitle" id="nb-error" style="color:var(--risk-high);"></span>
+        <button type="submit" class="btn btn-primary" id="btn-calc-risk">Hitung risiko</button>
+      </div>
+    </form>
+
+    <aside class="card detail-panel">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Hasil Prediksi</div>
+          <div class="card-subtitle" id="nb-result-sub">Isi formulir lalu tekan Hitung risiko.</div>
+        </div>
+      </div>
+      <div id="nb-result-empty" class="empty-state">Hasil persentase, tiga faktor utama dari SHAP, dan saran tindakan akan tampil di sini.</div>
+      <div id="nb-result-content" class="hidden">
+        <div class="detail-score-box">
+          <div class="detail-score-top">
+            <div>
+              <div class="meta-k">Estimasi risiko pembatalan</div>
+              <div class="detail-pct tabular" id="nb-res-pct">0,0%</div>
+            </div>
+            <span class="badge" id="nb-res-badge">&mdash;</span>
+          </div>
+          <div class="threshold-bar" aria-hidden="true">
+            <div class="tb-seg-low" id="nb-tb-low"></div>
+            <div class="tb-seg-med" id="nb-tb-med"></div>
+            <div class="tb-seg-high" id="nb-tb-high"></div>
+            <div class="tb-marker" id="nb-tb-marker"></div>
+          </div>
+          <div class="tb-labels tabular"><span>0%</span><span id="nb-tb-lbl-med">36,1%</span><span id="nb-tb-lbl-high">60,0%</span><span>100%</span></div>
+        </div>
+        <div class="detail-section">
+          <div class="section-label">Tiga faktor utama</div>
+          <ul class="factor-list" id="nb-res-factors"></ul>
+        </div>
+        <div class="detail-section">
+          <div class="section-label">Saran tindakan</div>
+          <div class="action-box" id="nb-res-action-box">
+            <div class="action-title" id="nb-res-action-title">&mdash;</div>
+            <div class="action-desc" id="nb-res-action-desc">&mdash;</div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <button type="button" class="btn btn-secondary full" id="btn-add-to-list">Tambahkan ke Daftar Reservasi</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
 {% endblock %}

@@ -1,6 +1,3 @@
-# Versi sengaja tidak dikunci. Setelah semuanya jalan di komputermu, jalankan
-#   pip freeze > requirements-lock.txt
-# lalu pakai versi itu untuk deploy.
 pandas
 numpy
 scikit-learn

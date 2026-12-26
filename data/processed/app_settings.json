@@ -1,0 +1,7 @@
+{
+  "active_model": "xgb",
+  "thresholds": {
+    "med": 27.0,
+    "high": 60.0
+  }
+}
