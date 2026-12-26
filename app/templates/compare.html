@@ -7,6 +7,7 @@
     <button type="button" class="tab-btn" id="an-tab-features" role="tab" aria-selected="false">Perbandingan Fitur</button>
     <button type="button" class="tab-btn" id="an-tab-tuning" role="tab" aria-selected="false">Arsitektur &amp; Tuning</button>
     <button type="button" class="tab-btn" id="an-tab-sandbox" role="tab" aria-selected="false">Uji Coba Prediksi</button>
+    <button type="button" class="tab-btn" id="an-tab-dataset" role="tab" aria-selected="false">Dataset &amp; Preprocessing</button>
     <button type="button" class="tab-btn" id="an-tab-shap" role="tab" aria-selected="false">Hasil XAI SHAP</button>
     <button type="button" class="tab-btn" id="an-tab-guide" role="tab" aria-selected="false">Panduan Kolom</button>
     <button type="button" class="tab-btn" id="an-tab-settings" role="tab" aria-selected="false">Pengaturan Model</button>
@@ -319,6 +320,167 @@
           <tr><td><strong>Tamu berulang &amp; sukses</strong></td><td>Pernah menginap tanpa batal sebelumnya.</td><td><span class="badge badge-low">Menurunkan risiko</span></td></tr>
         </tbody>
       </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tab: Dataset & Preprocessing -->
+<section id="an-panel-dataset" class="hidden stack-gap">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Data Mentah</div>
+      <div class="kpi-value tabular">119.390</div>
+      <div class="kpi-meta">32 kolom asli sebelum preprocessing</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Data Bersih Setelah Cleaning</div>
+      <div class="kpi-value tabular">119.208</div>
+      <div class="kpi-meta">-182 baris dihapus (31.980 duplikat tetap disimpan)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Split Berbasis Waktu</div>
+      <div class="kpi-value tabular">3 Bagian</div>
+      <div class="kpi-meta">Train 78.589 &middot; Val 18.442 &middot; Test 22.177</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Perbandingan Sebelum &amp; Sesudah Preprocessing</div>
+        <div class="card-subtitle">Ringkasan transformasi data dari file mentah hingga siap dilatih pada model.</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Sebelum Preprocessing</th>
+            <th>Sesudah Preprocessing</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jumlah Baris</strong></td>
+            <td class="tabular">119.390 baris</td>
+            <td class="tabular"><strong>119.208 baris</strong></td>
+            <td>180 baris tanpa tamu dan 2 baris <code>adr</code> negatif/&gt;1000 dihapus.</td>
+          </tr>
+          <tr>
+            <td><strong>Missing Value (<code>children</code>)</strong></td>
+            <td>Terdapat nilai kosong (<code>NaN</code>)</td>
+            <td>Diisi <strong>0</strong> (integer)</td>
+            <td>Menghindari hilangnya baris akibat nilai kosong.</td>
+          </tr>
+          <tr>
+            <td><strong>Missing Value (<code>agent</code>, <code>company</code>)</strong></td>
+            <td>Bernilai <code>NULL</code> / kosong</td>
+            <td>Dipetakan ke string <strong>&quot;None&quot;</strong></td>
+            <td>Menandakan reservasi tanpa agen atau perusahaan.</td>
+          </tr>
+          <tr>
+            <td><strong>Jumlah Fitur Model (<code>main</code>)</strong></td>
+            <td class="tabular">32 kolom mentah</td>
+            <td class="tabular"><strong>24 fitur</strong> (15 numerik + 9 kategorik)</td>
+            <td>Tanpa <code>deposit_type</code> dan <code>adr</code> pada konfigurasi utama.</td>
+          </tr>
+          <tr>
+            <td><strong>Kolom Dikecualikan</strong></td>
+            <td>8 kolom masih ada</td>
+            <td><strong>Dihapus</strong> dari fitur latih</td>
+            <td><code>reservation_status</code>, <code>reservation_status_date</code>, <code>assigned_room_type</code>, <code>booking_changes</code>, <code>days_in_waiting_list</code>, <code>required_car_parking_spaces</code>, <code>country</code>, <code>arrival_date_year</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Fitur Turunan Baru</strong></td>
+            <td>Belum tersedia</td>
+            <td><strong>+3 fitur</strong> (+ <code>arrival_date</code>)</td>
+            <td><code>total_nights</code>, <code>total_guests</code>, dan <code>has_company</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Baris Duplikat</strong></td>
+            <td class="tabular">31.980 baris terdeteksi</td>
+            <td><strong>Tetap disimpan</strong></td>
+            <td>Dicatat saja karena dapat mewakili reservasi grup atau identik yang sah.</td>
+          </tr>
+          <tr>
+            <td><strong>Skala Fitur Numerik</strong></td>
+            <td>Rentang nilai asli beragam</td>
+            <td><strong>StandardScaler</strong></td>
+            <td>Di-<em>fit</em> hanya pada data <code>train</code> untuk mencegah data leakage.</td>
+          </tr>
+          <tr>
+            <td><strong>Encoding Kategorik</strong></td>
+            <td>Teks / ID asli</td>
+            <td><strong>Indeks integer</strong> (<code>min_freq=100</code>)</td>
+            <td>Kategori langka/baru dipetakan ke <code>0</code> (<code>Other</code>); diubah ke <em>one-hot</em> untuk XGBoost.</td>
+          </tr>
+          <tr>
+            <td><strong>Pembagian Data</strong></td>
+            <td>Belum dipisah</td>
+            <td><strong>Time-based split</strong></td>
+            <td>Tanpa <em>shuffle</em> agar evaluasi mengikuti urutan waktu asli.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Distribusi Pembagian Data (Split Waktu)</div>
+          <div class="card-subtitle">Proporsi baris dan tingkat pembatalan pada setiap split.</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Split</th>
+              <th>Rentang Tanggal Datang</th>
+              <th>Baris</th>
+              <th>Porsi</th>
+              <th>Tingkat Batal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Train</strong></td>
+              <td class="tabular">2015-07-01 &ndash; 2016-12-31</td>
+              <td class="tabular">78.589</td>
+              <td class="tabular">65,93%</td>
+              <td class="tabular"><span class="badge badge-low">36,22%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Validation</strong></td>
+              <td class="tabular">2017-01-01 &ndash; 2017-04-30</td>
+              <td class="tabular">18.442</td>
+              <td class="tabular">15,47%</td>
+              <td class="tabular"><span class="badge badge-med">36,53%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Test</strong></td>
+              <td class="tabular">2017-05-01 &ndash; 2017-08-31</td>
+              <td class="tabular">22.177</td>
+              <td class="tabular">18,60%</td>
+              <td class="tabular"><span class="badge badge-high">40,57%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Visualisasi Ukuran Split &amp; Tingkat Pembatalan</div>
+          <div class="card-subtitle">Perbandingan jumlah observasi per bagian data.</div>
+        </div>
+      </div>
+      <div class="chart-box" style="height:240px;"><canvas id="dataset-split-chart"></canvas></div>
     </div>
   </div>
 </section>

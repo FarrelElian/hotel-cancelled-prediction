@@ -77,7 +77,12 @@
     const dark = t === "dark";
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     if ($("#btn-theme-toggle")) $("#btn-theme-toggle").textContent = dark ? "Mode Terang" : "Mode Gelap";
+    if (typeof Chart !== "undefined") {
+      Chart.defaults.color = dark ? "#D8E2EA" : "#435361";
+      Chart.defaults.borderColor = dark ? "#2C3F50" : "#E4E8E4";
+    }
     try { localStorage.setItem("hotel_theme", t); } catch (_) {}
+    if (typeof window.__rerenderAnalystCharts === "function") window.__rerenderAnalystCharts();
   };
   try { applyTheme(localStorage.getItem("hotel_theme") || "light"); } catch (_) { applyTheme("light"); }
   if ($("#btn-theme-toggle")) {
@@ -318,7 +323,42 @@
     let brierChart = null;
     let configChart = null;
 
+    const getChartPalette = () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      return dark
+        ? { fnn: "#3BB39B", tabnet: "#E0B95C", xgb: "#7FB3E6", grid: "#2C3F50", tick: "#C8D4DE", label: "#F0F4F8", legend: "#D8E2EA" }
+        : { fnn: "#1E5B4F", tabnet: "#A8822F", xgb: "#172A3A", grid: "#E4E8E4", tick: "#52606D", label: "#172A3A", legend: "#435361" };
+    };
     const COLORS = { fnn: "#1E5B4F", tabnet: "#A8822F", xgb: "#172A3A" };
+    let datasetChart = null;
+    const renderDatasetChart = () => {
+      const c = $("#dataset-split-chart");
+      if (!c || typeof Chart === "undefined") return;
+      if (datasetChart) datasetChart.destroy();
+      const pal = getChartPalette();
+      datasetChart = new Chart(c.getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: ["Train (36,22% batal)", "Validation (36,53% batal)", "Test (40,57% batal)"],
+          datasets: [{
+            label: "Jumlah Baris",
+            data: [78589, 18442, 22177],
+            backgroundColor: [pal.fnn, pal.tabnet, pal.xgb],
+            borderRadius: 4,
+            barThickness: 40,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, grid: { color: pal.grid }, ticks: { color: pal.tick } },
+            x: { grid: { display: false }, ticks: { color: pal.label, font: { weight: "600" } } },
+          },
+          plugins: { legend: { display: false } },
+        },
+      });
+    };
 
     let tuningData = { FNN: [], TabNet: [], XGBoost: [] };
     let tuningChart = null;
@@ -356,7 +396,7 @@
             datasets: [{
               label: `Mean |SHAP| (${shapModel})`,
               data: top10.map((r) => r.mean_abs_shap),
-              backgroundColor: COLORS[SHAP_ID[shapModel]] || "#1E5B4F",
+              backgroundColor: getChartPalette()[SHAP_ID[shapModel]] || getChartPalette().fnn,
               borderRadius: 3,
             }],
           },
@@ -415,17 +455,17 @@
           data: {
             labels: [1,2,3,4,5,6,7,8,9,10].map((n) => "Trial " + n),
             datasets: [
-              { label: "FNN", data: (tuningData.FNN || []).map((t) => t.val_pr_auc), borderColor: COLORS.fnn, backgroundColor: COLORS.fnn, tension: 0.2, borderWidth: 2, pointRadius: 4 },
-              { label: "TabNet", data: (tuningData.TabNet || []).map((t) => t.val_pr_auc), borderColor: COLORS.tabnet, backgroundColor: COLORS.tabnet, tension: 0.2, borderWidth: 2, pointRadius: 4 },
-              { label: "XGBoost", data: (tuningData.XGBoost || []).map((t) => t.val_pr_auc), borderColor: COLORS.xgb, backgroundColor: COLORS.xgb, tension: 0.2, borderWidth: 2, pointRadius: 4 },
+              { label: "FNN", data: (tuningData.FNN || []).map((t) => t.val_pr_auc), borderColor: getChartPalette().fnn, backgroundColor: getChartPalette().fnn, tension: 0.2, borderWidth: 2, pointRadius: 4 },
+              { label: "TabNet", data: (tuningData.TabNet || []).map((t) => t.val_pr_auc), borderColor: getChartPalette().tabnet, backgroundColor: getChartPalette().tabnet, tension: 0.2, borderWidth: 2, pointRadius: 4 },
+              { label: "XGBoost", data: (tuningData.XGBoost || []).map((t) => t.val_pr_auc), borderColor: getChartPalette().xgb, backgroundColor: getChartPalette().xgb, tension: 0.2, borderWidth: 2, pointRadius: 4 },
             ],
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-              y: { min: 0.745, max: 0.805, grid: { color: "#E4E8E4" }, ticks: { color: "#52606D" } },
-              x: { grid: { display: false }, ticks: { color: "#172A3A", font: { weight: "600" } } },
+              y: { min: 0.745, max: 0.805, grid: { color: getChartPalette().grid }, ticks: { color: getChartPalette().tick } },
+              x: { grid: { display: false }, ticks: { color: getChartPalette().label, font: { weight: "600" } } },
             },
             plugins: { legend: { position: "top", align: "start", labels: { boxWidth: 12, boxHeight: 12 } } },
           },
@@ -535,19 +575,31 @@
     }
 
     const switchAnTab = (tab) => {
-      ["models", "features", "tuning", "sandbox", "shap", "guide", "settings"].forEach((t) => {
+      ["models", "features", "tuning", "sandbox", "dataset", "shap", "guide", "settings"].forEach((t) => {
         if ($("#an-panel-" + t)) $("#an-panel-" + t).classList.toggle("hidden", t !== tab);
         if ($("#an-tab-" + t)) $("#an-tab-" + t).classList.toggle("active", t === tab);
       });
       if (tab === "models") renderModelCharts();
       if (tab === "features") renderConfigChart();
       if (tab === "tuning") renderTuning();
+      if (tab === "dataset") renderDatasetChart();
       if (tab === "shap") renderShap();
     };
+        window.__rerenderAnalystCharts = () => {
+      try {
+        if ($("#an-panel-models") && !$("#an-panel-models").classList.contains("hidden")) renderModelCharts();
+        if ($("#an-panel-features") && !$("#an-panel-features").classList.contains("hidden")) renderConfigChart();
+        if ($("#an-panel-tuning") && !$("#an-panel-tuning").classList.contains("hidden")) renderTuning();
+        if ($("#an-panel-dataset") && !$("#an-panel-dataset").classList.contains("hidden")) renderDatasetChart();
+        if ($("#an-panel-shap") && !$("#an-panel-shap").classList.contains("hidden")) renderShap();
+      } catch (_) {}
+    };
+    window.__rerenderAnalystCharts();
     $("#an-tab-models").addEventListener("click", () => switchAnTab("models"));
     $("#an-tab-features").addEventListener("click", () => switchAnTab("features"));
     if ($("#an-tab-tuning")) $("#an-tab-tuning").addEventListener("click", () => switchAnTab("tuning"));
     if ($("#an-tab-sandbox")) $("#an-tab-sandbox").addEventListener("click", () => switchAnTab("sandbox"));
+    if ($("#an-tab-dataset")) $("#an-tab-dataset").addEventListener("click", () => switchAnTab("dataset"));
     if ($("#an-tab-shap")) $("#an-tab-shap").addEventListener("click", () => switchAnTab("shap"));
     if ($("#an-tab-guide")) $("#an-tab-guide").addEventListener("click", () => switchAnTab("guide"));
     $("#an-tab-settings").addEventListener("click", () => switchAnTab("settings"));
@@ -619,7 +671,7 @@
             datasets: rows.map((r) => ({
               label: r.label,
               data: [r.pr_auc, r.f1, r.recall, r.precision, r.accuracy],
-              backgroundColor: COLORS[r.id] || "#172A3A",
+              backgroundColor: getChartPalette()[r.id] || getChartPalette().xgb,
               borderRadius: 3,
             })),
           },
@@ -627,8 +679,8 @@
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-              y: { min: 0.55, max: 0.85, grid: { color: "#E4E8E4" }, ticks: { color: "#52606D" } },
-              x: { grid: { display: false }, ticks: { color: "#172A3A", font: { weight: "600" } } },
+              y: { min: 0.55, max: 0.85, grid: { color: getChartPalette().grid }, ticks: { color: getChartPalette().tick } },
+              x: { grid: { display: false }, ticks: { color: getChartPalette().label, font: { weight: "600" } } },
             },
             plugins: { legend: { position: "top", align: "start", labels: { boxWidth: 12, boxHeight: 12 } } },
           },
@@ -645,7 +697,7 @@
             datasets: [{
               label: "Brier Score",
               data: rows.map((r) => r.brier),
-              backgroundColor: rows.map((r) => COLORS[r.id] || "#172A3A"),
+              backgroundColor: rows.map((r) => getChartPalette()[r.id] || getChartPalette().xgb),
               borderRadius: 3,
               barThickness: 28,
             }],
@@ -655,8 +707,8 @@
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-              x: { min: 0.1, max: 0.22, grid: { color: "#E4E8E4" }, ticks: { color: "#52606D" } },
-              y: { grid: { display: false }, ticks: { color: "#172A3A", font: { weight: "600" } } },
+              x: { min: 0.1, max: 0.22, grid: { color: getChartPalette().grid }, ticks: { color: getChartPalette().tick } },
+              y: { grid: { display: false }, ticks: { color: getChartPalette().label, font: { weight: "600" } } },
             },
             plugins: { legend: { display: false } },
           },
@@ -697,17 +749,17 @@
         data: {
           labels: list.map((f) => f.id),
           datasets: [
-            { label: "FNN", data: list.map((f) => f.metrics?.fnn?.[cfgMetric] ?? null), backgroundColor: COLORS.fnn, borderRadius: 3 },
-            { label: "TabNet", data: list.map((f) => f.metrics?.tabnet?.[cfgMetric] ?? null), backgroundColor: COLORS.tabnet, borderRadius: 3 },
-            { label: "XGBoost", data: list.map((f) => f.metrics?.xgb?.[cfgMetric] ?? null), backgroundColor: COLORS.xgb, borderRadius: 3 },
+            { label: "FNN", data: list.map((f) => f.metrics?.fnn?.[cfgMetric] ?? null), backgroundColor: getChartPalette().fnn, borderRadius: 3 },
+            { label: "TabNet", data: list.map((f) => f.metrics?.tabnet?.[cfgMetric] ?? null), backgroundColor: getChartPalette().tabnet, borderRadius: 3 },
+            { label: "XGBoost", data: list.map((f) => f.metrics?.xgb?.[cfgMetric] ?? null), backgroundColor: getChartPalette().xgb, borderRadius: 3 },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            y: { ...yRange, grid: { color: "#E4E8E4" }, ticks: { color: "#52606D" } },
-            x: { grid: { display: false }, ticks: { color: "#172A3A", font: { weight: "600" } } },
+            y: { ...yRange, grid: { color: getChartPalette().grid }, ticks: { color: getChartPalette().tick } },
+            x: { grid: { display: false }, ticks: { color: getChartPalette().label, font: { weight: "600" } } },
           },
           plugins: { legend: { position: "top", align: "start", labels: { boxWidth: 12, boxHeight: 12 } } },
         },
