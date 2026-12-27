@@ -377,7 +377,7 @@ Every pipeline step generates a timestamped log inside `logs/` containing data s
 Deployed via **Railway** (connected directly to GitHub for automatic redeployment on `git push`).
 
 - **Repository**: [github.com/FarrelElian/hotel-cancelled-prediction](https://github.com/FarrelElian/hotel-cancelled-prediction)
-- **Live URL**: *(Add your active Railway public domain URL here, e.g., `https://your-app.up.railway.app`)*
+- **Live URL**: *(https://web-production-97952cf6.up.railway.app/)*
 
 ---
 
@@ -497,7 +497,7 @@ This project code is licensed under the MIT License. Please review the dataset l
 ## 📞 Contact
 - **Repository**: [GitHub](https://github.com/FarrelElian/hotel-cancelled-prediction)
 - **GitHub**: [@FarrelElian](https://github.com/FarrelElian)
-- **Email**: *(Add your email here)*
+- **Email**: *(farrelian0109@gmail.com)*
 
 ---
 
