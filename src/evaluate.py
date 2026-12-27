@@ -1,11 +1,3 @@
-"""Evaluasi model pada split validasi atau uji.
-
-Contoh:
-    python -m src.evaluate --model xgb --split val
-    python -m src.evaluate --model dummy --split val        # E0
-    python -m src.evaluate --model fnn --split test --breakdown
-Split uji sebaiknya dijalankan SEKALI, setelah semua keputusan dibuat dari data validasi.
-"""
 import argparse
 from datetime import datetime
 
@@ -67,7 +59,7 @@ def main():
     now = datetime.now().isoformat(timespec="seconds")
     rows, per_seed = [], {}
 
-    if args.model == "dummy":      # E0: selalu menebak kelas mayoritas data latih
+    if args.model == "dummy":      
         train_rate = read_processed("train")[TARGET].mean()
         proba = np.full(len(y), train_rate)
         thr = 0.5 if train_rate < 0.5 else 0.0
@@ -90,7 +82,7 @@ def main():
         log.info("%-10s mean=%.4f std=%.4f", k, arr[k].mean(), arr[k].std(ddof=0))
     _append(rows)
 
-    # gambar untuk seed dengan PR-AUC tertinggi
+    
     best = max(per_seed, key=lambda s: per_seed[s][2]["pr_auc"])
     proba, thr, _ = per_seed[best]
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)

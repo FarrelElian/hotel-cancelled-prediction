@@ -1,4 +1,3 @@
-"""Satu jalur prediksi untuk notebook, evaluasi, dan Flask."""
 import importlib
 
 import joblib
@@ -25,7 +24,7 @@ class Predictor:
     def threshold(self) -> float:
         return float(self.bundle["thresholds"][self.seed])
 
-    # ---- batch
+    
     def predict_proba_df(self, df: pd.DataFrame) -> np.ndarray:
         x_num, x_cat = self.pre.transform_index(df)
         return self.mod.predict_proba(self.model, self.pre, x_num, x_cat)
@@ -34,7 +33,7 @@ class Predictor:
         x_num, x_cat = self.pre.from_shap(z)
         return self.mod.predict_proba(self.model, self.pre, x_num, x_cat)
 
-    # ---- satu reservasi (dipakai web)
+    
     def predict_one(self, record: dict) -> dict:
         p = float(self.predict_proba_df(build_row_frame(record))[0])
         thr = self.threshold

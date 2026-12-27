@@ -1,4 +1,3 @@
-"""TabNet (pytorch-tabnet). Kolom kategori dikirim sebagai indeks integer."""
 import numpy as np
 import torch
 from pytorch_tabnet.metrics import Metric
@@ -62,7 +61,7 @@ def predict_proba(model, pre, x_num, x_cat) -> np.ndarray:
 
 
 def save(model, prefix: str):
-    model.save_model(prefix)          # menghasilkan prefix + ".zip"
+    model.save_model(prefix)          
 
 
 def load(prefix: str, pre):

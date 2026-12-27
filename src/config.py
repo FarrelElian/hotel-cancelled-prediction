@@ -13,7 +13,6 @@ METRICS_CSV = REPORTS_DIR / "metrics.csv"
 TARGET = "is_canceled"
 SEED = 42
 
-# Split berdasarkan tanggal kedatangan (inklusif)
 TRAIN_END = "2016-12-31"
 VAL_END = "2017-04-30"
 
@@ -28,7 +27,6 @@ REQUIRED_COLUMNS = [
     "reservation_status", "reservation_status_date",
 ]
 
-# Kolom yang SENGAJA tidak dipakai sebagai fitur (lihat dokumen rancangan)
 LEAK_COLUMNS = ["reservation_status", "reservation_status_date"]
 LATE_COLUMNS = ["assigned_room_type", "booking_changes", "days_in_waiting_list",
                 "required_car_parking_spaces", "country"]
@@ -47,12 +45,9 @@ CAT_MAIN = [
 ]
 
 FEATURE_SETS = {
-    # model utama: tanpa deposit_type dan adr
     "main": (NUM_MAIN, CAT_MAIN),
-    # ablasi E4: tambahkan satu per satu
     "plus_deposit": (NUM_MAIN, CAT_MAIN + ["deposit_type"]),
     "plus_adr": (NUM_MAIN + ["adr"], CAT_MAIN),
-    # ablasi E5: buang kolom yang bisa berubah setelah booking
     "reduced": (
         [c for c in NUM_MAIN if c != "total_of_special_requests"],
         [c for c in CAT_MAIN if c != "customer_type"],
@@ -67,7 +62,6 @@ MODEL_MODULES = {
     "tabnet": "src.model_tabnet",
 }
 
-# Label tampilan untuk antarmuka web
 FEATURE_LABELS = {
     "lead_time": "Jarak pemesanan ke kedatangan (hari)",
     "arrival_date_week_number": "Minggu kedatangan",

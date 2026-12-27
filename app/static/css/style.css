@@ -277,8 +277,25 @@ tbody tr:last-child td { border-bottom: none; }
 [data-theme="dark"] .tb-seg-med { background: #6B4823; }
 [data-theme="dark"] .tb-seg-high { background: #692B28; }
 [data-theme="dark"] .lead-time-pill { background: var(--accent-soft); color: #F2DA96; border-color: #6B5728; }
+select.control {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23435361' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+}
 [data-theme="dark"] select.control {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 32px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C8D4DE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
 }
 [data-theme="dark"] .compare-card-head,
 [data-theme="dark"] thead th,
@@ -298,7 +315,6 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 900px) { .guide-grid { grid-template-columns: 1fr; } }
 
-/* Sembunyikan scrollbar di semua browser namun tetap bisa di-scroll */
 html,
 body,
 .tab-list,

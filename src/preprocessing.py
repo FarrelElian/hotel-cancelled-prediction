@@ -1,7 +1,3 @@
-"""Cleaning, fitur turunan, split berbasis waktu, dan Preprocessor.
-
-Jalankan:  python -m src.preprocessing
-"""
 import logging
 
 import numpy as np
@@ -35,7 +31,7 @@ def read_processed(name: str) -> pd.DataFrame:
 
 def _id_to_str(v) -> str:
     if pd.isna(v):
-        return "None"          # NULL pada agent/company berarti 'tidak berlaku'
+        return "None"          
     s = str(v)
     return s[:-2] if s.endswith(".0") else s
 
@@ -180,7 +176,6 @@ class Preprocessor:
             parts.append(oh)
         return np.hstack(parts)
 
-    # representasi untuk SHAP: [numerik mentah..., indeks kategori...] -> 1 kolom per fitur asli
     def to_shap(self, df: pd.DataFrame) -> np.ndarray:
         num = df[self.num_cols].to_numpy(dtype=float)
         _, x_cat = self.transform_index(df)

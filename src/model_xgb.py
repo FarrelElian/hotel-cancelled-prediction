@@ -1,4 +1,3 @@
-"""XGBoost (baseline, bukan Deep Learning)."""
 import numpy as np
 from xgboost import XGBClassifier
 

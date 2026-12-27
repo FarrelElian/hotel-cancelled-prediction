@@ -1,11 +1,3 @@
-"""Latih satu model: random search di data validasi, lalu beberapa seed.
-
-Contoh:
-    python -m src.train --model xgb
-    python -m src.train --model fnn --features plus_deposit --trials 10
-    python -m src.train --model tabnet --class-weight
-    python -m src.train --model xgb --quick        # uji cepat alur kerja
-"""
 import argparse
 import importlib
 import importlib.metadata as md
@@ -62,7 +54,6 @@ def main():
     tr = (*pre.transform_index(train), train[TARGET].to_numpy())
     va = (*pre.transform_index(val), val[TARGET].to_numpy())
 
-    # ---- tuning: random search, kriteria = PR-AUC validasi
     rng = np.random.default_rng(SEED)
     best_params, best_score = None, -1.0
     for t in range(1, trials + 1):
@@ -75,7 +66,6 @@ def main():
             best_params, best_score = params, score
     log.info("Parameter terbaik: %s (val_pr_auc=%.4f)", best_params, best_score)
 
-    # ---- latih ulang dengan beberapa seed
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     prefix = str(MODELS_DIR / f"{args.model}_{args.features}")
     seeds = [SEED + i for i in range(n_seeds)]

@@ -1,8 +1,3 @@
-"""Penjelasan global (SHAP) untuk satu model.
-
-Contoh:  python -m src.explain --model xgb --n 100
-SHAP KernelExplainer lambat untuk FNN dan TabNet; kecilkan --n dan --nsamples jika perlu.
-"""
 import argparse
 
 import matplotlib
@@ -53,7 +48,7 @@ def main():
     imp.to_csv(REPORTS_DIR / f"shap_importance_{tag}.csv", index=False)
     log.info("Fitur teratas:\n%s", imp.head(10).to_string(index=False))
 
-    if args.model == "tabnet":     # feature importance bawaan TabNet
+    if args.model == "tabnet":     
         fi = p.model.feature_importances_
         order = list(p.pre.num_cols) + list(p.pre.cat_cols)
         out = pd.DataFrame({"feature": order, "tabnet_importance": fi}) \

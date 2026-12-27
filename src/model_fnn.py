@@ -1,4 +1,3 @@
-"""Feedforward Neural Network (PyTorch) dengan entity embedding untuk kolom kategori."""
 import numpy as np
 import torch
 from sklearn.metrics import average_precision_score
