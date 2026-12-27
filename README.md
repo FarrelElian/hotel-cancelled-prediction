@@ -7,12 +7,10 @@
 [Flask](https://www.google.com/search?q=https%3A%2F%2Fflask.palletsprojects.com%2F)
 [](https://opensource.org/licenses/MIT)
 
-&lt;div align=&quot;center&quot;&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/Best_Test_PR--AUC-0.7698_(XGBoost)-brightgreen&quot; alt=&quot;Best PR-AUC&quot;&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/Models-3_+_Baseline-blue&quot; alt=&quot;Models&quot;&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/Classes-2-purple&quot; alt=&quot;Classes&quot;&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/Dataset-119,208_Rows-teal&quot; alt=&quot;Dataset Size&quot;&gt;
-&lt;/div&gt;
+
+
+
+
 
 ---
 
@@ -280,9 +278,9 @@ Evaluated on **FNN (`main`, test split — 22,177 bookings)** from `reports/brea
 
 | Model | ✅ Strengths | ⚠️ Weaknesses | 💡 Best Use Case |
 |-------|-------------|---------------|------------------|
-| **XGBoost** | • Highest test PR-AUC (`0.7698`) & ROC-AUC (`0.8104`)<br>• Lowest variance across seeds (`±0.0019`)<br>• Fastest training & inference | • Non-neural tree model<br>• Slightly higher test Brier than FNN (`0.1775`) | Tabular baseline & production ranking |
-| **TabNet** | • Highest test Recall (`0.7330`)<br>• Built-in sequential attention masks<br>• Strong validation F1 (`0.6975`) | • Highest Brier score (`0.1857`)<br>• Slowest to train<br>• Larger threshold variance across seeds | High-recall alerting & interpretable neural selection |
-| **FNN** | • Best test Accuracy (`0.7315`), Precision (`0.6740`), and Brier (`0.1771`)<br>• Best probability calibration<br>• Compact architecture `[128, 64]` | • Lower test Recall (`0.6616`)<br>• Slightly lower PR-AUC (`0.7649`) | Default web app model for well-calibrated risk scores |
+| **XGBoost** | Highest test PR-AUC (`0.7698`) & ROC-AUC (`0.8104`); lowest variance across seeds (`±0.0019`); fastest training & inference | Non-neural tree model; slightly higher test Brier than FNN (`0.1775`) | Tabular baseline & production ranking |
+| **TabNet** | Highest test Recall (`0.7330`); built-in sequential attention masks; strong validation F1 (`0.6975`) | Highest Brier score (`0.1857`); slowest to train; larger threshold variance across seeds | High-recall alerting & interpretable neural selection |
+| **FNN** | Best test Accuracy (`0.7315`), Precision (`0.6740`), and Brier (`0.1771`); best probability calibration; compact `[128, 64]` | Lower test Recall (`0.6616`); slightly lower PR-AUC (`0.7649`) | Default web app model for well-calibrated risk scores |
 
 ---
 
@@ -480,19 +478,13 @@ This project code is licensed under the MIT License. Please review the dataset l
 
 ---
 
-&lt;div align=&quot;center&quot;&gt;
-
 ### ⭐ Star this repository if you found it helpful!
 
 **Made for Machine Learning Course — University of Muhammadiyah Malang**
 
-&lt;/div&gt;
-
 ---
 
 ## 📊 Quick Stats
-
-&lt;div align=&quot;center&quot;&gt;
 
 | Metric | Value |
 |--------|-------|
@@ -502,8 +494,6 @@ This project code is licensed under the MIT License. Please review the dataset l
 | 🗂️ Cleaned Dataset | 119,208 bookings (24 `main` features) |
 | 🔍 Feature Ablation Sets | 6 configurations |
 | 🏆 #1 SHAP Feature | `total_of_special_requests` |
-
-&lt;/div&gt;
 
 ---
 
